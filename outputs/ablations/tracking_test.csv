@@ -1,0 +1,4 @@
+source,gate_m,noise,id_switches,tracked,total,speed_samples,speed_mae_raw,speed_mae_kalman,zone_accuracy,lateral_gap_mae_m
+gt,3.0,by range,8,1419,1754,1106,0.17,0.2,,
+detector,3.0,by range,57,567,812,375,2.6,2.04,0.97,2.11
+detector,3.0,constant 1.74,65,561,812,359,2.62,2.13,,

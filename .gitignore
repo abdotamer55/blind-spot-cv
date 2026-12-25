@@ -6,10 +6,25 @@ data/adapted/*
 !data/adapted/.gitkeep
 
 # --- generated outputs -----------------------------------------------------------------
-# Only the explanatory README and the .gitkeep are tracked.
+# The small real artifacts (run index, metrics, ablation tables and the per-run JSON the
+# web app reads) are tracked so a clone shows the app with real results. The heavy
+# per-frame media is not: overlay frames are ~250 KB each and the masks are several MB.
 outputs/*
 !outputs/.gitkeep
 !outputs/README.md
+!outputs/index.json
+!outputs/metrics.csv
+!outputs/ablations/
+!outputs/ablations/*.csv
+!outputs/*/
+!outputs/*/*/
+!outputs/*/*/*.json
+outputs/*/*/overlay_frames/
+outputs/*/*/bev/
+outputs/*/*/scene3d.mp4
+outputs/*/*/scene3d.html
+outputs/*/*/scene3d_last_frame.ply
+outputs/masks/
 
 # --- python ----------------------------------------------------------------------------
 __pycache__/
@@ -31,3 +46,6 @@ venv/
 # --- editors ---------------------------------------------------------------------------
 .idea/
 .vscode/
+weights/
+yolo_work/
+*.pt

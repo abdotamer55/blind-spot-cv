@@ -1,59 +1,85 @@
-"""Page 3 placeholder - owner: Member 3 (detection, tracking and Kalman filtering).
+"""Detection and Tracking page (Member 3). Shows saved results only, no model is run.
 
-Member 3 replaces this file with the real Detection & Tracking page. The shell, the shared
-sidebar and the cached loaders already live in ``app/app.py``.
-
+Files are written by scripts/evaluate_baselines.py.
 Run on its own with:  streamlit run app/pages/3_Detection_Tracking.py
 """
-import sys
+import json
+import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+import numpy as np
+import pandas as pd
+import streamlit as st
 
-import pandas as pd                                  # noqa: E402
-import streamlit as st                               # noqa: E402
+st.set_page_config(page_title="Detection and Tracking", layout="wide")
+st.title("Detection and Tracking")
 
-from src.app_io import (PAGE_INPUTS, PAGES, load_tracks, require_outputs,  # noqa: E402
-                     sidebar_controls)
+DEFAULT_OUT = os.environ.get("CV2_OUTPUTS_DIR",
+                          os.environ.get("CV2_OUTPUTS",
+                                       str(Path(__file__).resolve().parents[2] / "outputs")))
 
-PAGE = "3 · Detection & Tracking"
-_name, _file, owner, role, what = next(page for page in PAGES if page[0] == PAGE)
+with st.sidebar:
+    out_dir = Path(st.text_input("Results folder", DEFAULT_OUT))
 
-st.set_page_config(page_title="Detection and Tracking", page_icon="🎯", layout="wide")
-st.title(PAGE)
-st.caption("Owner: %s · %s" % (owner, role))
+runs = sorted(out_dir.glob("*/*/view.json"))
+if not runs:
+    st.error("No results in %s. Run scripts/evaluate_baselines.py first." % out_dir)
+    st.stop()
 
-selection = sidebar_controls()
-require_outputs(selection)
+with st.sidebar:
+    scene = st.selectbox("Scene", sorted({p.parts[-3] for p in runs}))
+    camera = st.selectbox("Camera", sorted(p.parts[-2] for p in runs if p.parts[-3] == scene))
 
-st.info("**Placeholder.** %s replaces this file with the real page. The shell, the shared "
-        "sidebar and the cached loaders already work, so the real page only adds content."
-        % owner, icon="🧩")
-st.markdown("**What this page will show.** " + what)
+folder = out_dir / scene / camera
+frames = json.loads((folder / "view.json").read_text())
+tab_frame, tab_track, tab_tables = st.tabs(["Frame viewer", "One track", "Ablation tables"])
 
-tracks = load_tracks(selection["outputs_dir"], selection["scene"], selection["camera"])
-frames = tracks.get("frames", [])
-left, right = st.columns([1.2, 1.0], gap="large")
-with left:
-    overlay = (Path(selection["outputs_dir"]) / selection["scene"] / selection["camera"]
-               / "overlay_frames" / ("%03d.jpg" % selection["frame_index"]))
-    if overlay.exists():
-        st.image(str(overlay), caption="Camera overlay for the selected frame")
+with tab_frame:
+    n = st.slider("Keyframe", 0, len(frames) - 1, 0) if len(frames) > 1 else 0
+    image = folder / "overlay_frames" / ("%03d.jpg" % n)
+    if image.exists():
+        st.image(str(image), caption="Masks and track ids. Grey 'new' = not confirmed yet.")
     else:
-        st.info("No overlay image for this frame yet.")
-with right:
-    st.markdown("##### Tracks in this run")
-    st.write("%d frames · %d tracks in the first frame"
-             % (len(frames), len(frames[0].get("targets", [])) if frames else 0))
-    if frames:
-        st.dataframe(pd.DataFrame(frames[min(selection["frame_index"], len(frames) - 1)]
-                                  .get("targets", []))[["track_id", "label", "zone", "truncated"]],
-                     hide_index=True, height=240, use_container_width=True)
-    st.markdown("##### Files it reads")
-    for path in PAGE_INPUTS[PAGE]:
-        st.markdown("- `%s`" % path)
+        st.warning("No overlay image for this frame.")
+    rows = [{"id": o["track_id"], "class": o["label"],
+             "x (m)": round(o["smooth_xy"][0], 1), "y (m)": round(o["smooth_xy"][1], 1),
+             "rel. speed (m/s)": round(float(np.hypot(*o["kalman_vel"])), 2)}
+            for o in frames[n]["objects"] if o["track_id"] is not None]
+    st.dataframe(pd.DataFrame(rows) if rows else pd.DataFrame({"info": ["no confirmed tracks"]}))
 
-st.markdown("---")
-st.code("streamlit run app/pages/3_Detection_Tracking.py", language="bash")
+with tab_track:
+    tracks = {}
+    for f in frames:
+        for o in f["objects"]:
+            if o["track_id"] is not None:
+                tracks.setdefault(o["track_id"], []).append((f["time_s"], o))
+    if not tracks:
+        st.info("No confirmed tracks for this camera.")
+    else:
+        tid = st.selectbox("Track id (longest first)", sorted(tracks, key=lambda k: -len(tracks[k])))
+        speed = lambda v: float(np.hypot(*v)) if v else np.nan
+        data = pd.DataFrame([{
+            "time (s)": t,
+            "raw": speed(o["raw_vel"]), "Kalman": speed(o["kalman_vel"]),
+            "ground truth": speed(o["gt_vel"]),
+        } for t, o in tracks[tid]]).set_index("time (s)")
+        st.subheader("Relative speed (m/s)")
+        st.line_chart(data)
+
+        points = []
+        for t, o in tracks[tid]:
+            for name, key in (("raw", "raw_xy"), ("Kalman", "smooth_xy"), ("ground truth", "gt_xy")):
+                if o[key]:
+                    points.append({"left to right (m)": -o[key][1], "forward x (m)": o[key][0],
+                                   "source": name})
+        st.subheader("Trajectory in the truck frame")
+        st.scatter_chart(pd.DataFrame(points), x="left to right (m)", y="forward x (m)", color="source")
+
+with tab_tables:
+    # Member 3 tables, including the comparison with the keypoint baseline (ablation A4).
+    tables = sorted((out_dir / "ablations").glob("*.csv"))
+    for csv in tables:
+        st.subheader(csv.stem)
+        st.dataframe(pd.read_csv(csv))
+    if not tables:
+        st.info("No tables yet.")

@@ -1,0 +1,4 @@
+# Generated from real dev data by src/baseline_keypoints.py. Do not edit by hand.
+baseline_keypoints:
+  min_outlier_ratio: 0.25
+  min_outliers: 32

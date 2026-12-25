@@ -15,7 +15,7 @@ require_outputs(selection)
 out_dir = Path(selection["outputs_dir"])
 rows = load_warnings(selection["outputs_dir"], selection["scene"], selection["camera"])["frames"]
 if rows and "gt_state" not in rows[0]:
-    st.info("This run has no ground-truth warning states (stub run). Convert the real results with tools/convert_outputs.py.")
+    st.info("This run has no ground-truth warning states (stub run). Convert the real results with scripts/convert_outputs.py.")
     st.stop()
 levels = {"CLEAR": 0, "MONITOR": 1, "WARNING": 2, "CRITICAL": 3}
 

@@ -103,7 +103,7 @@ def test_converted_results_open_in_the_app(cfg, tmp_path, monkeypatch):
              "gt_state": "WARNING", "min_ttc_sec": 1.5, "active_zones": ["left"]} for r in records]
     (folder / "tracks.json").write_text(json.dumps(records))
     (folder / "warnings.json").write_text(json.dumps(rows))
-    subprocess.check_call([sys.executable, "tools/convert_outputs.py", str(source), str(dest)], cwd=root)
+    subprocess.check_call([sys.executable, "scripts/convert_outputs.py", str(source), str(dest)], cwd=root)
     tracks = app_io.load_json(str(dest / "scene-0001" / "CAM_BACK_LEFT" / "tracks.json"))
     warnings = app_io.load_json(str(dest / "scene-0001" / "CAM_BACK_LEFT" / "warnings.json"))
     frames = app_io.frame_states(tracks, warnings)

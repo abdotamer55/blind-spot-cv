@@ -1,3 +1,15 @@
+## التشغيل على الداتا الحقيقية
+
+```bash
+pip install -r requirements.txt
+python scripts/run_all.py --shared <project folder> --raw <nuScenes mini>
+streamlit run app/app.py
+```
+
+مين عمل إيه: [TEAM.md](TEAM.md). الداتا والموديل والنتايج مش جوه الريبو. الجزء اللي تحت هو `README` الأصلي لتاسك 5، ووصف الـ `stubs` فيه يخص `run_pipeline.py` بس.
+
+---
+
 # blind-spot-cv
 
 Vision-only blind-spot monitoring for a heavy truck, built on public driving data

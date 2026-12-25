@@ -10,7 +10,7 @@ tqdm>=4.66
 # 3D scene and web application (Member 5)
 open3d>=0.18
 plotly>=5.18
-streamlit>=1.30
+streamlit>=1.36   # st.navigation, used by app/app.py
 
 # Detection and tracking (Member 3); ultralytics brings its own OpenCV and torch.
 ultralytics>=8.1

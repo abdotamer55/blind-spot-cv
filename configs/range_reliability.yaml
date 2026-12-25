@@ -1,0 +1,8 @@
+# Generated from real dev data by src/oracle.py. Do not edit by hand.
+range_reliability:
+  CAM_BACK: 10
+  CAM_BACK_LEFT: null
+  CAM_BACK_RIGHT: null
+  CAM_FRONT: 15
+  CAM_FRONT_LEFT: null
+  CAM_FRONT_RIGHT: null

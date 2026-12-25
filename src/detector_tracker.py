@@ -1,4 +1,8 @@
-"""Member 3: detection, tracking, Kalman filtering and the per-target outputs."""
+"""Member 3: vehicle detection, Kalman filtering and tracking.
+
+The detector is a YOLOv8n-seg model fine-tuned on the dev scenes only (src/detector_finetune.py).
+The project policy forbids using a ready-made model without customisation.
+"""
 import hashlib
 from pathlib import Path
 
@@ -7,43 +11,45 @@ import numpy as np
 
 from shapely.geometry import Polygon
 
-from src.adapt_dataset import derive_motion_state
-from src.schemas import Box3D, Detection, TrackedTarget
-from src.truck_frame import footprint_corners
-from src.zones import assess_zone_relation
+from .schemas import Box3D, Detection, TrackedTarget
+from .truck_frame import footprint_corners
+from .zones import assess_zone_relation
 
-VEHICLES = ("car", "truck", "bus", "motorcycle")
-# fine-tuned on the dev scenes by scripts/train_detector.py
-DEFAULT_WEIGHTS = Path(__file__).resolve().parents[1] / "weights" / "yolov8n_seg_dev.pt"
+# COCO class ids used by YOLOv8
+CLASSES = {2: "car", 3: "motorcycle", 5: "bus", 7: "truck"}
 _model = None
+_model_weights = None
 
 
 def load_model(weights=None):
-    """The first call chooses the weights; later calls without weights reuse that model."""
-    global _model
-    if weights is not None or _model is None:
-        path = str(weights or DEFAULT_WEIGHTS)
-        if path != "yolov8n-seg.pt" and not Path(path).exists():
-            raise FileNotFoundError(f"No weights at {path}. Run scripts/train_detector.py first.")
+    """Load (once) the segmentation model. weights=None keeps the model that is already loaded.
+
+    The fine-tuned weights must be given on the first call. There is no silent fallback to the
+    untrained COCO weights, because that would break the model policy.
+    """
+    global _model, _model_weights
+    if weights is not None and str(weights) != _model_weights:
         from ultralytics import YOLO
-        _model = YOLO(path)
+        _model, _model_weights = YOLO(str(weights)), str(weights)
+    if _model is None:
+        raise RuntimeError("No detector loaded. Call load_model(<fine-tuned weights>) first.")
     return _model
 
 
 def detect(image_path, mask_dir="outputs/masks", conf=0.25, border=2):
+    # Read the frame once; its size is needed for the truncation flag.
     image = cv2.imread(str(image_path))
     if image is None:
         raise FileNotFoundError(f"Cannot read image: {image_path}")
     h, w = image.shape[:2]
 
     model = load_model()
-    wanted = [i for i, name in model.names.items() if name in VEHICLES]
-    result = model.predict(
-        image, conf=conf, classes=wanted,
-        retina_masks=True, verbose=False)[0]
+    wanted = [i for i, n in model.names.items() if n in CLASSES.values()]
+    result = model.predict(image, conf=conf, classes=wanted, retina_masks=True, verbose=False)[0]
     if result.masks is None:
         return []
 
+    # A short hash of the path keeps mask file names unique across folders.
     mask_dir = Path(mask_dir)
     mask_dir.mkdir(parents=True, exist_ok=True)
     key = hashlib.md5(str(image_path).encode()).hexdigest()[:8]
@@ -57,6 +63,7 @@ def detect(image_path, mask_dir="outputs/masks", conf=0.25, border=2):
         if not cv2.imwrite(str(mask_path), mask):
             raise IOError(f"Cannot save mask: {mask_path}")
 
+        # A box touching the image border is treated as a truncated vehicle.
         truncated = (x1 <= border or y1 <= border
                      or x2 >= w - border or y2 >= h - border)
         detections.append(Detection(
@@ -80,6 +87,7 @@ class KalmanFilter2D:
         self.H = np.array([[1.0, 0, 0, 0], [0, 1.0, 0, 0]])
 
     def predict(self, dt):
+        # Motion model: position += velocity * dt, with random acceleration as process noise.
         F = np.eye(4)
         F[0, 2] = F[1, 3] = dt
         G = np.array([[dt**2 / 2, 0], [0, dt**2 / 2], [dt, 0], [0, dt]])
@@ -87,6 +95,7 @@ class KalmanFilter2D:
         self.P = F @ self.P @ F.T + G @ G.T * self.accel_std**2
 
     def update(self, x, y, sigma):
+        # Standard Kalman correction; only the position is measured.
         R = np.eye(2) * sigma**2
         S = self.H @ self.P @ self.H.T + R
         K = self.P @ self.H.T @ np.linalg.inv(S)
@@ -141,11 +150,13 @@ class BEVTracker:
         """
         from scipy.optimize import linear_sum_assignment
 
+        # 1. Move every existing track to the current time.
         if self.last_t is not None:
             for tr in self.tracks:
                 tr["kf"].predict(t - self.last_t)
         self.last_t = t
 
+        # 2. Associate measurements with tracks.
         matched = {}  # measurement index -> track
         # tracks with 2+ hits first, then new tracks (velocity unknown, wider gate)
         for is_new, gate in ((False, self.gate_m), (True, self.gate_new or self.gate_m)):
@@ -161,12 +172,14 @@ class BEVTracker:
                 if cost[r, c] <= gate:
                     matched[free[c]] = group[r]
 
+        # 3. Drop tracks that were not seen for too long.
         seen = {id(tr) for tr in matched.values()}
         for tr in self.tracks:
             if id(tr) not in seen:
                 tr["misses"] += 1
         self.tracks = [tr for tr in self.tracks if tr["misses"] <= self.max_misses]
 
+        # 4. Update matched tracks, start new ones and give ids to confirmed tracks.
         results = []
         for i, (x, y, sigma) in enumerate(measurements):
             tr = matched.get(i)
@@ -185,6 +198,7 @@ class BEVTracker:
         return results
 
 
+# Intersection over union of two boxes given as (x1, y1, x2, y2).
 def box_iou(a, b):
     w = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
     h = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
@@ -215,34 +229,45 @@ def relative_velocity(pose, v_world, ego_speed, omega, r_ego):
     return _rotation(pose).T @ np.asarray(v_world) - np.array([ego_speed, 0.0]) + turn
 
 
-# ------------------------------------------------------------------ outputs for Member 4
-def make_target(track_id, label, state, pose, origin, ego_speed, omega, box, truncated,
-                cfg, zones, body):
-    """TrackedTarget computed from the Kalman state with the same rules as the ground truth.
+# ------------------------------------------------------------------ output for Member 4
+# Chosen on the dev scenes only. Detector positions are noisy (about 1.3 m), so the speed must be
+# measured over a time window and the threshold is far above the ground-truth value of 0.5 m/s.
+MOTION_WINDOW_S = 1.5
+MOTION_SPEED_MPS = 4.0
 
-    state: [x, y, vx, vy] in map coordinates. motion_state is moving or stopped (from the
-    speed); parked cannot be told apart from stopped without dataset attributes.
-    ego_speed None means the relative velocity is unknown, so no TTC is given.
+
+def motion_state(history, window_s=MOTION_WINDOW_S, speed_mps=MOTION_SPEED_MPS):
+    """moving | stopped | unknown from the map positions of one track: [(time, (x, y)), ...].
+
+    The speed is the slope of a straight line fitted to the positions of the last window_s seconds.
+    A parked vehicle and a vehicle that stands in traffic look the same to the camera, so both are
+    reported as stopped.
     """
-    pos = to_truck(pose, origin, state[:2])
-    gcfg = cfg["ground_truth"]
-    rel = None
-    if ego_speed is not None:
-        rel = relative_velocity(pose, state[2:], ego_speed, omega, pos + origin)
-    motion, _ = derive_motion_state([], float(np.hypot(*state[2:])),
-                                    gcfg["moving_speed_threshold_mps"])
-    yaw = box.yaw
-    if motion == "moving":
-        heading = _rotation(pose).T @ state[2:]
-        yaw = float(np.arctan2(heading[1], heading[0]))
-    center = [float(pos[0]), float(pos[1]), float(box.center_xyz[2])]
-    footprint = Polygon(footprint_corners(center[:2], box.size_wlh, yaw))
-    zone = assess_zone_relation(footprint, rel, zones, body, motion, gcfg)
-    velocity = [float("nan")] * 2 if rel is None else [float(v) for v in rel]
+    if len(history) < 2:
+        return "unknown"
+    now = history[-1][0]
+    recent = [h for h in history if now - h[0] <= window_s + 1e-6]
+    if len(recent) < 2:
+        recent = history[-2:]
+    t = np.array([h[0] for h in recent])
+    xy = np.array([h[1] for h in recent], dtype=float)
+    t = t - t.mean()
+    slope = t @ (xy - xy.mean(axis=0)) / max(float(t @ t), 1e-9)
+    return "moving" if float(np.linalg.norm(slope)) > speed_mps else "stopped"
+
+
+def make_target(track_id, label, pos_xy, vel_xy, size_wlh, yaw, truncated, state, zones, body, gcfg):
+    """TrackedTarget built from the SMOOTHED position, with zone, lateral gap and TTC filled in.
+
+    Uses the same rules as the ground truth (zones.assess_zone_relation), so that both sides of the
+    evaluation share one definition. vel_xy is None while the velocity is still unknown.
+    """
+    footprint = Polygon(footprint_corners(pos_xy, size_wlh, yaw))
+    vel = None if vel_xy is None else np.asarray(vel_xy, dtype=float)
+    rel = assess_zone_relation(footprint, vel, zones, body, state, gcfg)
+    box = Box3D([float(pos_xy[0]), float(pos_xy[1]), size_wlh[2] / 2.0], list(size_wlh), float(yaw), label)
     return TrackedTarget(
-        track_id=track_id, label=label, pos_xy=center[:2], vel_xy=velocity,
-        box_3d=Box3D(center, box.size_wlh, yaw, label), zone=zone["zone"],
-        lateral_gap_m=zone["lateral_gap_m"], truncated=bool(truncated),
-        ttc_sec=zone["lateral_ttc_sec"], motion_state=motion,
-        lateral_ttc_sec=zone["lateral_ttc_sec"],
-        longitudinal_ttc_sec=zone["longitudinal_ttc_sec"], risk_ttc_sec=zone["risk_ttc_sec"])
+        int(track_id), label, [float(pos_xy[0]), float(pos_xy[1])],
+        [0.0, 0.0] if vel is None else [float(vel[0]), float(vel[1])], box, rel["zone"],
+        rel["lateral_gap_m"], bool(truncated), rel["lateral_ttc_sec"], state,
+        rel["lateral_ttc_sec"], rel["longitudinal_ttc_sec"], rel["risk_ttc_sec"])

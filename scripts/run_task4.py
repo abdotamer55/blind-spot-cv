@@ -1,8 +1,8 @@
-"""Run Task 4 on the tracks written by Task 3, without touching Task 3's folder.
+"""Run Task 4 on the tracks written by Task 3, without changing Task 3's folder.
 
-    python scripts/run_task4.py <member3 outputs> <data/adapted/nuscenes_mini> <new folder>
+    python scripts/run_task4.py <Task 3 outputs> <data/adapted/nuscenes_mini> <new folder>
 
-Task 3 must have been run for BOTH splits first (--split dev and --split test).
+Task 3 must have been run for BOTH splits first (--splits dev test, the default).
 """
 import shutil
 import sys
@@ -23,7 +23,7 @@ def main(source: Path, adapted: Path, work: Path):
         missing = sorted(set(split[part]) - found)
         if missing:
             raise SystemExit("No Task 3 tracks for %s scenes: %s\n"
-                             "Run scripts/evaluate_baselines.py --split %s first." % (part, ", ".join(missing), part))
+                             "Run scripts/evaluate_baselines.py --splits %s first." % (part, ", ".join(missing), part))
     shutil.copytree(source, work)
     metrics = run_warning_stage(work, adapted, load_config())
     print(metrics[metrics["group"] == "all"].to_string(index=False))

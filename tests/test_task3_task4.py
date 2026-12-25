@@ -6,50 +6,60 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from shapely.geometry import Polygon
 
 from src import detector_tracker as dt
 from src import warning_model as wm
-from src.schemas import Box3D, TrackedTarget
-from src.truck_frame import footprint_corners
-from src.zones import assess_zone_relation, build_zones, truck_body_polygon
+from src.zones import build_zones, truck_body_polygon
 
 
 def target(cfg, pos, vel, state="moving", tid=1):
-    zones, body, gcfg = build_zones(cfg), truck_body_polygon(cfg), cfg["ground_truth"]
-    size = [1.9, 4.5, 1.5]
-    rel = assess_zone_relation(Polygon(footprint_corners(pos, size, 0.0)), np.asarray(vel, dtype=float),
-                               zones, body, state, gcfg)
-    box = Box3D([pos[0], pos[1], size[2] / 2], size, 0.0, "car")
-    return TrackedTarget(tid, "car", list(pos), list(vel), box, rel["zone"], rel["lateral_gap_m"], False,
-                         rel["lateral_ttc_sec"], state, rel["lateral_ttc_sec"],
-                         rel["longitudinal_ttc_sec"], rel["risk_ttc_sec"]).to_dict()
+    return dt.make_target(tid, "car", pos, vel, [1.9, 4.5, 1.5], 0.0, False, state,
+                          build_zones(cfg), truck_body_polygon(cfg), cfg["ground_truth"]).to_dict()
 
 
 def test_kalman_recovers_a_constant_velocity():
-    kf = dt.KalmanFilter2D(0.0, 3.0, 0.3, accel_std=0.1)
+    rng, kf = np.random.default_rng(0), dt.KalmanFilter2D(0.0, 3.0, 0.3, accel_std=0.1)
     for i in range(1, 40):
         kf.predict(0.5)
-        kf.update(1.0 * i * 0.5, 3.0, 0.3)
-    assert kf.s[2] == pytest.approx(1.0, abs=0.05) and kf.s[3] == pytest.approx(0.0, abs=0.05)
+        kf.update(2.0 * 0.5 * i + rng.normal(0, 0.3), 3.0 + rng.normal(0, 0.3), 0.3)
+    assert kf.s[2] == pytest.approx(2.0, abs=0.2) and kf.s[3] == pytest.approx(0.0, abs=0.2)
 
 
 def test_tracker_confirms_after_two_hits_and_keeps_the_id():
     tracker = dt.BEVTracker()
-    assert tracker.step(0.0, [(5.0, 3.0, 0.5)]) == [None]
-    first = tracker.step(0.5, [(5.2, 3.0, 0.5)])[0]
-    second = tracker.step(1.0, [(5.4, 3.0, 0.5)])[0]
-    assert first[0] == second[0]
+    assert tracker.step(0.0, [(0.0, 3.0, 0.5)]) == [None]
+    first = tracker.step(0.5, [(0.2, 3.0, 0.5)])[0]
+    second = tracker.step(1.0, [(0.4, 3.0, 0.5)])[0]
+    assert first[0] == second[0] == 1
+
+
+def test_motion_state():
+    still = [(0.5 * i, (5.0 + (-1) ** i * 0.6, 3.0)) for i in range(5)]      # detector noise only
+    driving = [(0.5 * i, (6.0 * 0.5 * i, 3.0)) for i in range(5)]
+    assert dt.motion_state(still[:1]) == "unknown"
+    assert dt.motion_state(still) == "stopped"
+    assert dt.motion_state(driving) == "moving"
+
+
+def test_bytetrack_ids_are_given_once():
+    import importlib.util
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    torch = pytest.importorskip("torch")
+    path = Path(__file__).resolve().parents[1] / "scripts" / "evaluate_baselines.py"
+    spec = importlib.util.spec_from_file_location("evaluate_baselines", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    boxes = SimpleNamespace(xyxy=torch.tensor([[0.0, 0.0, 10.0, 10.0]]), id=torch.tensor([7]))
+    model = SimpleNamespace(track=lambda *a, **k: [SimpleNamespace(boxes=boxes)])
+    dets = [SimpleNamespace(bbox_xyxy=(0, 0, 10, 9)), SimpleNamespace(bbox_xyxy=(0, 0, 10, 10))]
+    assert module.byte_ids(model, "x.jpg", dets) == [None, 7]
 
 
 def test_task3_target_is_readable_by_task4(cfg):
-    pose = {"translation": [0.0, 0.0, 0.0], "rotation": [1.0, 0.0, 0.0, 0.0]}
-    gcfg = cfg["ground_truth"]
-    made = dt.make_target(1, "car", np.array([-2.0, 3.0, 0.0, -1.0]), pose, np.zeros(2), 0.0, 0.0,
-                          Box3D([-2.0, 3.0, 0.75], [1.9, 4.5, 1.5], 0.0, "car"), False,
-                          cfg, build_zones(cfg), truck_body_polygon(cfg)).to_dict()
-    summary = wm.frame_summary([made], build_zones(cfg), gcfg)
-    assert summary["raw"] in ("CLEAR", "MONITOR", "WARNING", "CRITICAL") and summary["active_zones"]
+    summary = wm.frame_summary([target(cfg, [-2.0, 3.0], [0.0, -1.0])], build_zones(cfg), cfg["ground_truth"])
+    assert summary["raw"] == "CRITICAL" and summary["active_zones"]
 
 
 def test_ttc_is_clamped_and_none_when_diverging():

@@ -14,7 +14,7 @@ import streamlit as st
 st.set_page_config(page_title="Detection and Tracking", layout="wide")
 st.title("Detection and Tracking")
 
-DEFAULT_OUT = os.environ.get("CV2_MEMBER3_OUT", "CV2_Project/member3_detection_tracking/outputs")
+DEFAULT_OUT = os.environ.get("CV2_OUTPUTS", str(Path(__file__).resolve().parents[2] / "outputs"))
 
 with st.sidebar:
     out_dir = Path(st.text_input("Results folder", DEFAULT_OUT))
@@ -74,7 +74,8 @@ with tab_track:
         st.scatter_chart(pd.DataFrame(points), x="left to right (m)", y="forward x (m)", color="source")
 
 with tab_tables:
-    tables = sorted((out_dir / "ablations").glob("tracking_*.csv"))
+    # Member 3 tables, including the comparison with the keypoint baseline (ablation A4).
+    tables = sorted((out_dir / "ablations").glob("*.csv"))
     for csv in tables:
         st.subheader(csv.stem)
         st.dataframe(pd.read_csv(csv))

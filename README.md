@@ -6,7 +6,7 @@ python scripts/run_all.py --shared <project folder> --raw <nuScenes mini>
 streamlit run app/app.py
 ```
 
-مين عمل إيه: [TEAM.md](TEAM.md). الداتا والموديل والنتايج مش جوه الريبو. الجزء اللي تحت هو `README` الأصلي لتاسك 5، ووصف الـ `stubs` فيه يخص `run_pipeline.py` بس.
+مين عمل إيه: [TEAM.md](TEAM.md). الداتا والنتايج مش جوه الريبو. الموديل المتدرّب في `models/yolov8n_seg_truck.pt` (موجود في الملف المضغوط، و`git` بيتجاهله). الجزء اللي تحت هو `README` الأصلي لتاسك 5، ووصف الـ `stubs` فيه يخص `run_pipeline.py` بس.
 
 ---
 

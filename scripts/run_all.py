@@ -1,4 +1,4 @@
-"""Run the whole project on real data: Task 1 -> Task 3 -> Task 4 -> app outputs.
+"""Run the whole project on real data: Task 1 (+ noise model) -> Task 3 -> Task 4 -> app outputs.
 
     python scripts/run_all.py --shared <project folder> --raw <nuScenes mini folder>
 
@@ -29,10 +29,13 @@ def main():
     args = ap.parse_args()
     shared, raw = args.shared.resolve(), args.raw.resolve()
     adapted = shared / "data/adapted/nuscenes_mini"
+    env = dict(os.environ, CV2_PROJECT_ROOT=str(shared), NUSCENES_DATAROOT=str(raw))
 
     if not (adapted / "manifest.json").exists():
-        env = dict(os.environ, CV2_PROJECT_ROOT=str(shared), NUSCENES_DATAROOT=str(raw))
         run("scripts/adapt_nuscenes.py", env=env)
+    # Task 3 needs Task 1's measurement-noise model, which the oracle experiment writes.
+    if not (adapted / "measurement_noise_model.json").exists():
+        run("scripts/run_oracle_experiment.py", "--adapted", adapted, env=env)
     if not (REPO / "weights/yolov8n_seg_dev.pt").exists():
         run("scripts/train_detector.py", "--shared", shared, "--raw", raw,
             "--work", args.work.resolve(), "--epochs", args.epochs)
@@ -48,7 +51,10 @@ def main():
     run("scripts/run_task4.py", tracks, adapted, work)
     run("scripts/convert_outputs.py", work, "outputs")
     print("\nDone. Open the app with:  streamlit run app/app.py")
-    print("Page 3 reads Task 3's folder: set CV2_MEMBER3_OUT=%s" % tracks)
+    print("So that pages 1-3 find the data, set these first:")
+    print("  CV2_ADAPTED_DIR=%s" % adapted)
+    print("  NUSCENES_DATAROOT=%s" % raw)
+    print("  CV2_MEMBER3_OUT=%s" % tracks)
 
 
 if __name__ == "__main__":

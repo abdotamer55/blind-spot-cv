@@ -1,0 +1,33 @@
+# --- data: never committed -------------------------------------------------------------
+# nuScenes needs a free academic registration and is not ours to redistribute.
+data/raw/*
+data/adapted/*
+!data/raw/.gitkeep
+!data/adapted/.gitkeep
+
+# --- generated outputs -----------------------------------------------------------------
+# Only the explanatory README and the .gitkeep are tracked.
+outputs/*
+!outputs/.gitkeep
+!outputs/README.md
+
+# --- python ----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- secrets and local machine files ---------------------------------------------------
+*.pem
+*.key
+*.p12
+.env.*
+.DS_Store
+
+# --- editors ---------------------------------------------------------------------------
+.idea/
+.vscode/

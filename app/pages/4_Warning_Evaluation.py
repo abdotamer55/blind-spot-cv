@@ -15,7 +15,7 @@ if str(ROOT) not in sys.path:
 import pandas as pd                                  # noqa: E402
 import streamlit as st                               # noqa: E402
 
-from app.app import (PAGE_INPUTS, PAGES, load_metrics, load_warnings,  # noqa: E402
+from src.app_io import (PAGE_INPUTS, PAGES, load_metrics, load_warnings,  # noqa: E402
                      require_outputs, sidebar_controls)
 
 PAGE = "4 · Warning & Evaluation"

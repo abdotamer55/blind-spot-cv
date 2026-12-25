@@ -1,0 +1,3400 @@
+{
+  "frame_id": "scene-0916__CAM_FRONT_RIGHT__1538984242420339",
+  "dataset": "nuscenes_mini",
+  "scene": "scene-0916",
+  "camera": "CAM_FRONT_RIGHT",
+  "side": "right",
+  "frame_index": 107,
+  "timestamp_us": 1538984242420339,
+  "time_s": 8.9,
+  "is_keyframe": true,
+  "image_path": "samples/CAM_FRONT_RIGHT/n015-2018-10-08-15-36-50+0800__CAM_FRONT_RIGHT__1538984242420339.jpg",
+  "image_size": [
+    1600,
+    900
+  ],
+  "K": [
+    [
+      1260.8474,
+      0.0,
+      807.9682
+    ],
+    [
+      0.0,
+      1260.8474,
+      495.3344
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_truck_cam": [
+    [
+      -0.8329,
+      -0.0,
+      0.5534,
+      1.5508
+    ],
+    [
+      -0.5533,
+      0.0164,
+      -0.8328,
+      -0.4934
+    ],
+    [
+      -0.0091,
+      -0.9999,
+      -0.0136,
+      1.4915
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_height_m": 1.4915,
+  "split": "dev",
+  "ego_speed_mps": 4.3177,
+  "gt_objects": [
+    {
+      "track_id": "34daad97663c4e8ea00f842adc581ab5",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v40-60",
+      "num_lidar_pts": 83,
+      "pos_xy": [
+        4.0287,
+        -14.761
+      ],
+      "center_z": 0.7623,
+      "size_wlh": [
+        1.862,
+        4.923,
+        1.588
+      ],
+      "yaw": -1.9992,
+      "footprint_xy": [
+        [
+          3.8531,
+          -17.3868
+        ],
+        [
+          2.1594,
+          -16.6134
+        ],
+        [
+          4.2043,
+          -12.1352
+        ],
+        [
+          5.8981,
+          -12.9086
+        ]
+      ],
+      "range_m": 15.3009,
+      "rel_vel_xy": [
+        2.5893,
+        1.939
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 7.338,
+      "lateral_gap_m": 10.8602,
+      "closing_speed_mps": 1.939,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        1129.5976,
+        465.4896,
+        1579.2573,
+        644.5349
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "09496c614c6947ef9c30996dcf28c620",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.1641,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "ca5b3ca5aea745ee8fe12b0f74d77f8e",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v60-80",
+      "num_lidar_pts": 303,
+      "pos_xy": [
+        9.21,
+        4.7577
+      ],
+      "center_z": 0.7842,
+      "size_wlh": [
+        1.743,
+        4.98,
+        1.689
+      ],
+      "yaw": -1.9955,
+      "footprint_xy": [
+        [
+          8.9779,
+          2.1298
+        ],
+        [
+          7.3898,
+          2.8481
+        ],
+        [
+          9.442,
+          7.3856
+        ],
+        [
+          11.0301,
+          6.6673
+        ]
+      ],
+      "range_m": 10.3662,
+      "rel_vel_xy": [
+        -6.5506,
+        4.3597
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 3.3898,
+      "lateral_gap_m": 0.8548,
+      "closing_speed_mps": -4.3597,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "bcab6dd319e7402bae958f4718863779",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.1368,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "720ca55c654a4ac8bfe9babd1c1072be",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 16,
+      "pos_xy": [
+        6.2709,
+        -15.9124
+      ],
+      "center_z": 0.9214,
+      "size_wlh": [
+        1.807,
+        4.75,
+        1.45
+      ],
+      "yaw": -1.9929,
+      "footprint_xy": [
+        [
+          6.1221,
+          -18.4491
+        ],
+        [
+          4.4737,
+          -17.7088
+        ],
+        [
+          6.4196,
+          -13.3757
+        ],
+        [
+          8.068,
+          -14.116
+        ]
+      ],
+      "range_m": 17.1034,
+      "rel_vel_xy": [
+        3.2558,
+        3.0282
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 8.9105,
+      "lateral_gap_m": 12.1007,
+      "closing_speed_mps": 3.0282,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        986.1566,
+        460.181,
+        1368.7236,
+        596.2376
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "a275eabc67d24769a990adb93808f2a6",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0651,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "63510eb8f6ed4b3189002b1f2648ea1f",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v40-60",
+      "num_lidar_pts": 3,
+      "pos_xy": [
+        40.7912,
+        -22.0139
+      ],
+      "center_z": 2.0776,
+      "size_wlh": [
+        1.772,
+        4.294,
+        1.597
+      ],
+      "yaw": 1.1786,
+      "footprint_xy": [
+        [
+          40.793,
+          -19.6913
+        ],
+        [
+          42.4305,
+          -20.3685
+        ],
+        [
+          40.7894,
+          -24.3366
+        ],
+        [
+          39.1519,
+          -23.6593
+        ]
+      ],
+      "range_m": 46.3523,
+      "rel_vel_xy": [
+        6.082,
+        19.416
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 39.6911,
+      "lateral_gap_m": 18.4163,
+      "closing_speed_mps": 19.416,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        65.3899,
+        438.2561,
+        226.1995,
+        491.6852
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "87c3eb120dde4fa28d8f2b57a0836c17",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.1941,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "6dafc154a9ef43ff8fd680620dc90433",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v60-80",
+      "num_lidar_pts": 4,
+      "pos_xy": [
+        0.3816,
+        -26.6352
+      ],
+      "center_z": 0.7511,
+      "size_wlh": [
+        1.955,
+        5.104,
+        1.645
+      ],
+      "yaw": 1.1393,
+      "footprint_xy": [
+        [
+          0.5611,
+          -23.9083
+        ],
+        [
+          2.3369,
+          -24.7259
+        ],
+        [
+          0.2021,
+          -29.3621
+        ],
+        [
+          -1.5737,
+          -28.5444
+        ]
+      ],
+      "range_m": 26.6379,
+      "rel_vel_xy": [
+        8.3976,
+        0.2785
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 19.1083,
+      "lateral_gap_m": 22.6333,
+      "closing_speed_mps": 0.2785,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        1587.6111,
+        463.7572,
+        1600.0,
+        573.0935
+      ],
+      "truncation": 0.9553,
+      "truncated": true,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "b34188a44f374bc4b9b74d1c46ac2679",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0071,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "e2878e5b8aa849a18e39baee3f3440bd",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 0,
+      "pos_xy": [
+        9.5438,
+        -30.6678
+      ],
+      "center_z": 0.8152,
+      "size_wlh": [
+        2.011,
+        5.159,
+        1.979
+      ],
+      "yaw": 1.1743,
+      "footprint_xy": [
+        [
+          9.6124,
+          -27.9001
+        ],
+        [
+          11.4674,
+          -28.6767
+        ],
+        [
+          9.4752,
+          -33.4355
+        ],
+        [
+          7.6202,
+          -32.6589
+        ]
+      ],
+      "range_m": 32.1185,
+      "rel_vel_xy": [
+        10.3302,
+        4.6513
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 23.7721,
+      "lateral_gap_m": 26.6251,
+      "closing_speed_mps": 4.6513,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        1127.3819,
+        459.7234,
+        1341.1521,
+        551.1188
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "2b47f6ee6a184e0aa704ded44f8a844f",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "11a08ff383a6451bbda6b9af56cfa6e2",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v80-100",
+      "num_lidar_pts": 433,
+      "pos_xy": [
+        1.1888,
+        -4.8422
+      ],
+      "center_z": 0.5635,
+      "size_wlh": [
+        1.694,
+        4.594,
+        1.489
+      ],
+      "yaw": 1.144,
+      "footprint_xy": [
+        [
+          1.3686,
+          -2.4006
+        ],
+        [
+          2.9106,
+          -3.1018
+        ],
+        [
+          1.0089,
+          -7.2837
+        ],
+        [
+          -0.5331,
+          -6.5825
+        ]
+      ],
+      "range_m": 4.986,
+      "rel_vel_xy": [
+        -2.0035,
+        0.6351
+      ],
+      "zone": "right",
+      "zone_visible": "right",
+      "zone_distance_m": 0.0,
+      "lateral_gap_m": 1.1256,
+      "closing_speed_mps": 0.6351,
+      "ttc_sec": 1.7724,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        944.7042,
+        514.2407,
+        1600.0,
+        900.0
+      ],
+      "truncation": 0.8752,
+      "truncated": true,
+      "warning_state": "MONITOR",
+      "is_interpolated": false,
+      "annotation_token": "1365103d0d2e4aaeac3659e097d327d7",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0257,
+      "lateral_ttc_sec": 1.7724,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": true,
+      "range_reliable": false,
+      "warning_state_uncapped": "WARNING"
+    },
+    {
+      "track_id": "c5640d5eaa7d42cbbebe7c9bef889b88",
+      "class_name": "motorcycle",
+      "category_name": "vehicle.motorcycle",
+      "attributes": [
+        "cycle.without_rider"
+      ],
+      "is_parked": false,
+      "nusc_visibility": "v60-80",
+      "num_lidar_pts": 85,
+      "pos_xy": [
+        -8.2236,
+        6.1262
+      ],
+      "center_z": 0.7607,
+      "size_wlh": [
+        0.506,
+        1.88,
+        1.205
+      ],
+      "yaw": 1.1528,
+      "footprint_xy": [
+        [
+          -8.0733,
+          7.088
+        ],
+        [
+          -7.6108,
+          6.8826
+        ],
+        [
+          -8.3739,
+          5.1644
+        ],
+        [
+          -8.8364,
+          5.3698
+        ]
+      ],
+      "range_m": 10.2547,
+      "rel_vel_xy": [
+        -7.1992,
+        -3.7118
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 2.3175,
+      "lateral_gap_m": 3.8894,
+      "closing_speed_mps": 3.7118,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "2382f65ef8454eada1a0c1d12d755053",
+      "motion_state": "stopped",
+      "motion_state_source": "ground_speed",
+      "world_speed_mps": 0.1304,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "outside_conflict_path",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "0cfdfb5bbe8a41268271e24f2edefb9c",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 6,
+      "pos_xy": [
+        35.9926,
+        -20.6433
+      ],
+      "center_z": 1.5568,
+      "size_wlh": [
+        1.696,
+        4.983,
+        1.604
+      ],
+      "yaw": 1.1852,
+      "footprint_xy": [
+        [
+          36.1439,
+          -18.0158
+        ],
+        [
+          37.7154,
+          -18.6536
+        ],
+        [
+          35.8413,
+          -23.2708
+        ],
+        [
+          34.2698,
+          -22.6329
+        ]
+      ],
+      "range_m": 41.4923,
+      "rel_vel_xy": [
+        5.5494,
+        17.318
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 34.7547,
+      "lateral_gap_m": 16.7408,
+      "closing_speed_mps": 17.318,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        87.2684,
+        451.8484,
+        290.5459,
+        511.8007
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "b66daffa21db4a8aab4dfca743d8d9f9",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0375,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "56c32476c6b1417e816ea238f30249f2",
+      "class_name": "motorcycle",
+      "category_name": "vehicle.motorcycle",
+      "attributes": [
+        "cycle.without_rider"
+      ],
+      "is_parked": false,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 6,
+      "pos_xy": [
+        -13.811,
+        1.8863
+      ],
+      "center_z": 1.0389,
+      "size_wlh": [
+        0.572,
+        2.195,
+        1.289
+      ],
+      "yaw": 1.1644,
+      "footprint_xy": [
+        [
+          -13.6399,
+          3.0075
+        ],
+        [
+          -13.1145,
+          2.7814
+        ],
+        [
+          -13.9821,
+          0.7651
+        ],
+        [
+          -14.5075,
+          0.9912
+        ]
+      ],
+      "range_m": 13.9392,
+      "rel_vel_xy": [
+        -5.243,
+        -6.5615
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 7.1145,
+      "lateral_gap_m": null,
+      "closing_speed_mps": null,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "a792b128d02a4d27b98987a15757d063",
+      "motion_state": "stopped",
+      "motion_state_source": "ground_speed",
+      "world_speed_mps": 0.0644,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "outside_conflict_path",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "f987ba5f8e6243889a731f8cffe1934b",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 0,
+      "pos_xy": [
+        14.2127,
+        -32.6229
+      ],
+      "center_z": 1.2064,
+      "size_wlh": [
+        1.81,
+        4.556,
+        1.485
+      ],
+      "yaw": 1.1743,
+      "footprint_xy": [
+        [
+          14.2577,
+          -30.1721
+        ],
+        [
+          15.9273,
+          -30.8711
+        ],
+        [
+          14.1678,
+          -35.0737
+        ],
+        [
+          12.4982,
+          -34.3747
+        ]
+      ],
+      "range_m": 35.5845,
+      "rel_vel_xy": [
+        11.2633,
+        6.8807
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 27.3672,
+      "lateral_gap_m": 28.8971,
+      "closing_speed_mps": 6.8807,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        991.3076,
+        457.5606,
+        1162.2671,
+        516.527
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "006429d0447c42709fc2054e8900243d",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "e83e110484e14c03a995b8c37696f9b3",
+      "class_name": "motorcycle",
+      "category_name": "vehicle.motorcycle",
+      "attributes": [
+        "cycle.without_rider"
+      ],
+      "is_parked": false,
+      "nusc_visibility": "v80-100",
+      "num_lidar_pts": 51,
+      "pos_xy": [
+        -1.9999,
+        10.4587
+      ],
+      "center_z": 0.6278,
+      "size_wlh": [
+        0.659,
+        1.869,
+        1.186
+      ],
+      "yaw": 1.1417,
+      "footprint_xy": [
+        [
+          -1.9107,
+          11.4455
+        ],
+        [
+          -1.3115,
+          11.1713
+        ],
+        [
+          -2.0891,
+          9.4718
+        ],
+        [
+          -2.6884,
+          9.746
+        ]
+      ],
+      "range_m": 10.6482,
+      "rel_vel_xy": [
+        -9.2386,
+        -0.827
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 4.6718,
+      "lateral_gap_m": 8.1968,
+      "closing_speed_mps": 0.827,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "1f36cfd24c38454192fd4faf10f409c2",
+      "motion_state": "stopped",
+      "motion_state_source": "ground_speed",
+      "world_speed_mps": 0.0812,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "outside_conflict_path",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "64b22104a573415a8c860fc22214619c",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v80-100",
+      "num_lidar_pts": 0,
+      "pos_xy": [
+        33.2132,
+        -27.5329
+      ],
+      "center_z": 1.9964,
+      "size_wlh": [
+        1.812,
+        4.289,
+        1.711
+      ],
+      "yaw": 1.1623,
+      "footprint_xy": [
+        [
+          33.2335,
+          -25.2049
+        ],
+        [
+          34.8965,
+          -25.9247
+        ],
+        [
+          33.1929,
+          -29.8608
+        ],
+        [
+          31.5299,
+          -29.1411
+        ]
+      ],
+      "range_m": 43.1413,
+      "rel_vel_xy": [
+        8.8395,
+        15.9626
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 35.6505,
+      "lateral_gap_m": 23.9299,
+      "closing_speed_mps": 15.9626,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        371.5923,
+        436.6782,
+        523.6526,
+        493.3058
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "a02dcd0b03c24fd5a6f7563dca10d53c",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0103,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "6b7d108921ef4e87a46443fbc7f8f59e",
+      "class_name": "motorcycle",
+      "category_name": "vehicle.motorcycle",
+      "attributes": [
+        "cycle.without_rider"
+      ],
+      "is_parked": false,
+      "nusc_visibility": "v60-80",
+      "num_lidar_pts": 19,
+      "pos_xy": [
+        -11.2354,
+        7.2849
+      ],
+      "center_z": 1.1297,
+      "size_wlh": [
+        0.725,
+        2.612,
+        1.526
+      ],
+      "yaw": -1.9591,
+      "footprint_xy": [
+        [
+          -11.3944,
+          5.9388
+        ],
+        [
+          -12.0654,
+          6.2133
+        ],
+        [
+          -11.0764,
+          8.6309
+        ],
+        [
+          -10.4054,
+          8.3564
+        ]
+      ],
+      "range_m": 13.3904,
+      "rel_vel_xy": [
+        -7.7959,
+        -5.2726
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 5.4239,
+      "lateral_gap_m": 4.6638,
+      "closing_speed_mps": 5.2726,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "7444dedd0a8945da808db48e3d548baa",
+      "motion_state": "stopped",
+      "motion_state_source": "ground_speed",
+      "world_speed_mps": 0.0,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "outside_conflict_path",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "65acd0cbce474d9cb2eef362a1b279be",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 27,
+      "pos_xy": [
+        15.3045,
+        -19.6498
+      ],
+      "center_z": 1.3145,
+      "size_wlh": [
+        1.854,
+        5.019,
+        2.0
+      ],
+      "yaw": -1.982,
+      "footprint_xy": [
+        [
+          15.1511,
+          -22.3206
+        ],
+        [
+          13.4517,
+          -21.5795
+        ],
+        [
+          15.4579,
+          -16.9789
+        ],
+        [
+          17.1574,
+          -17.72
+        ]
+      ],
+      "range_m": 24.9067,
+      "rel_vel_xy": [
+        4.9846,
+        7.2112
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 16.7216,
+      "lateral_gap_m": 15.7039,
+      "closing_speed_mps": 7.2112,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        617.5986,
+        430.4653,
+        899.718,
+        548.1446
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "9f4076cc46944fd3bf7dc2d5e6a85046",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.2074,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "a9916751b03c494dafa2eddc4496e702",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 0,
+      "pos_xy": [
+        3.0626,
+        -27.7466
+      ],
+      "center_z": 0.8541,
+      "size_wlh": [
+        2.168,
+        5.001,
+        1.831
+      ],
+      "yaw": 1.1393,
+      "footprint_xy": [
+        [
+          3.1238,
+          -25.0219
+        ],
+        [
+          5.0931,
+          -25.9287
+        ],
+        [
+          3.0014,
+          -30.4712
+        ],
+        [
+          1.0322,
+          -29.5645
+        ]
+      ],
+      "range_m": 27.9151,
+      "rel_vel_xy": [
+        8.9346,
+        1.556
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 20.2219,
+      "lateral_gap_m": 23.7469,
+      "closing_speed_mps": 1.556,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        1413.7951,
+        454.5928,
+        1600.0,
+        562.9145
+      ],
+      "truncation": 0.2975,
+      "truncated": true,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "2220e8e5bffa45e0a66e11eb6801788b",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "bbe3bc5ca1434a2ea802f5ed5062785e",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 2,
+      "pos_xy": [
+        5.1311,
+        -28.8079
+      ],
+      "center_z": 0.6723,
+      "size_wlh": [
+        2.006,
+        4.765,
+        1.548
+      ],
+      "yaw": 1.1393,
+      "footprint_xy": [
+        [
+          5.2166,
+          -26.2243
+        ],
+        [
+          7.0387,
+          -27.0633
+        ],
+        [
+          5.0457,
+          -31.3915
+        ],
+        [
+          3.2236,
+          -30.5525
+        ]
+      ],
+      "range_m": 29.2613,
+      "rel_vel_xy": [
+        9.4416,
+        2.5439
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 21.4588,
+      "lateral_gap_m": 24.9493,
+      "closing_speed_mps": 2.5439,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        1315.5308,
+        474.4485,
+        1548.3891,
+        557.8172
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "f3589b8ab0a44cd094b1d1c5111d3859",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "6786acf4f6b644639d550c608785320f",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v80-100",
+      "num_lidar_pts": 472,
+      "pos_xy": [
+        2.5444,
+        7.2568
+      ],
+      "center_z": 0.7337,
+      "size_wlh": [
+        1.598,
+        4.304,
+        1.485
+      ],
+      "yaw": 1.1344,
+      "footprint_xy": [
+        [
+          2.7299,
+          9.5448
+        ],
+        [
+          4.1781,
+          8.8694
+        ],
+        [
+          2.3589,
+          4.9688
+        ],
+        [
+          0.9107,
+          5.6442
+        ]
+      ],
+      "range_m": 7.6899,
+      "rel_vel_xy": [
+        -7.5891,
+        1.2064
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 0.1688,
+      "lateral_gap_m": 3.6938,
+      "closing_speed_mps": -1.2064,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "aa41f3730f114a0bbf1a906bdbeced97",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.2187,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "7a770e392a814e7aa80e6eb74dfa91ef",
+      "class_name": "truck",
+      "category_name": "vehicle.truck",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v80-100",
+      "num_lidar_pts": 79,
+      "pos_xy": [
+        -3.6558,
+        -25.0931
+      ],
+      "center_z": 1.4497,
+      "size_wlh": [
+        2.291,
+        5.791,
+        2.981
+      ],
+      "yaw": 1.1571,
+      "footprint_xy": [
+        [
+          -3.5405,
+          -21.9814
+        ],
+        [
+          -1.4428,
+          -22.9025
+        ],
+        [
+          -3.771,
+          -28.2048
+        ],
+        [
+          -5.8687,
+          -27.2838
+        ]
+      ],
+      "range_m": 25.358,
+      "rel_vel_xy": [
+        7.667,
+        -1.6526
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 17.1814,
+      "lateral_gap_m": 20.7064,
+      "closing_speed_mps": -1.6526,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "cd99596e33704516b0d632bfc2079146",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "856aeb4fa2024f1284c6290a44e9dec5",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 64,
+      "pos_xy": [
+        9.9945,
+        -8.9341
+      ],
+      "center_z": 0.9771,
+      "size_wlh": [
+        1.689,
+        4.654,
+        1.61
+      ],
+      "yaw": 1.1918,
+      "footprint_xy": [
+        [
+          10.0709,
+          -6.4598
+        ],
+        [
+          11.64,
+          -7.0847
+        ],
+        [
+          9.9181,
+          -11.4085
+        ],
+        [
+          8.3489,
+          -10.7836
+        ]
+      ],
+      "range_m": 13.4055,
+      "rel_vel_xy": [
+        -0.0324,
+        4.8623
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 6.2542,
+      "lateral_gap_m": 5.1848,
+      "closing_speed_mps": 4.8623,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        266.4047,
+        443.7498,
+        811.8227,
+        653.0722
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "0193c7d9164e4d1fb6ade4656684dad0",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.018,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "29d3fb54f8b746118133456815b12eeb",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v80-100",
+      "num_lidar_pts": 11,
+      "pos_xy": [
+        10.5996,
+        -18.0172
+      ],
+      "center_z": 0.815,
+      "size_wlh": [
+        1.86,
+        4.983,
+        1.603
+      ],
+      "yaw": -2.0189,
+      "footprint_xy": [
+        [
+          10.3583,
+          -20.6656
+        ],
+        [
+          8.682,
+          -19.8597
+        ],
+        [
+          10.841,
+          -15.3688
+        ],
+        [
+          12.5173,
+          -16.1747
+        ]
+      ],
+      "range_m": 20.9039,
+      "rel_vel_xy": [
+        4.3029,
+        5.186
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 12.5896,
+      "lateral_gap_m": 14.0938,
+      "closing_speed_mps": 5.186,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        778.0716,
+        468.1478,
+        1108.2411,
+        583.3335
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "7e5a031b94834e8a9963bf9e03865e77",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0347,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "a96d8f8c04204ea5b5af21cc0b8a7042",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 2,
+      "pos_xy": [
+        11.8376,
+        -31.7128
+      ],
+      "center_z": 1.0989,
+      "size_wlh": [
+        1.794,
+        4.446,
+        1.579
+      ],
+      "yaw": 1.1743,
+      "footprint_xy": [
+        [
+          11.8687,
+          -29.3158
+        ],
+        [
+          13.5235,
+          -30.0086
+        ],
+        [
+          11.8066,
+          -34.1097
+        ],
+        [
+          10.1517,
+          -33.4169
+        ]
+      ],
+      "range_m": 33.8501,
+      "rel_vel_xy": [
+        10.8291,
+        5.7466
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 25.7476,
+      "lateral_gap_m": 28.0408,
+      "closing_speed_mps": 5.7466,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        1064.946,
+        458.1513,
+        1241.2034,
+        525.1373
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "3aa7ae2c64dc449eaefe79f6e44920a7",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "2197057ff31949819b309f2c7ec9a113",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 3,
+      "pos_xy": [
+        12.837,
+        -19.0355
+      ],
+      "center_z": 0.9784,
+      "size_wlh": [
+        1.858,
+        4.863,
+        1.627
+      ],
+      "yaw": -1.9995,
+      "footprint_xy": [
+        [
+          12.6713,
+          -21.6331
+        ],
+        [
+          10.9814,
+          -20.8608
+        ],
+        [
+          13.0028,
+          -16.4379
+        ],
+        [
+          14.6927,
+          -17.2102
+        ]
+      ],
+      "range_m": 22.9595,
+      "rel_vel_xy": [
+        4.7881,
+        6.2541
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 14.7136,
+      "lateral_gap_m": 15.1629,
+      "closing_speed_mps": 6.2541,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        707.1699,
+        458.6751,
+        1002.2679,
+        563.1848
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "f56fbdc40de8431dab1c57b4ff9f8e84",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.034,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "0633f89a039a4e05bf60e53b57d1129d",
+      "class_name": "motorcycle",
+      "category_name": "vehicle.motorcycle",
+      "attributes": [
+        "cycle.without_rider"
+      ],
+      "is_parked": false,
+      "nusc_visibility": "v40-60",
+      "num_lidar_pts": 21,
+      "pos_xy": [
+        -9.2173,
+        6.2592
+      ],
+      "center_z": 0.8317,
+      "size_wlh": [
+        0.666,
+        2.025,
+        1.399
+      ],
+      "yaw": 1.1615,
+      "footprint_xy": [
+        [
+          -9.1198,
+          7.3206
+        ],
+        [
+          -8.5088,
+          7.0555
+        ],
+        [
+          -9.3147,
+          5.1978
+        ],
+        [
+          -9.9257,
+          5.4628
+        ]
+      ],
+      "range_m": 11.1416,
+      "rel_vel_xy": [
+        -7.2176,
+        -4.1332
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 3.1992,
+      "lateral_gap_m": 3.9228,
+      "closing_speed_mps": 4.1332,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "3d1b1e2cb432490091e36dfa498a780d",
+      "motion_state": "stopped",
+      "motion_state_source": "ground_speed",
+      "world_speed_mps": 0.1965,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "outside_conflict_path",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "29f69a7cb2c544c8a5ef26437a48e021",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v80-100",
+      "num_lidar_pts": 108,
+      "pos_xy": [
+        16.9381,
+        1.2592
+      ],
+      "center_z": 1.0466,
+      "size_wlh": [
+        1.654,
+        4.183,
+        1.532
+      ],
+      "yaw": -1.9955,
+      "footprint_xy": [
+        [
+          16.8297,
+          -0.9873
+        ],
+        [
+          15.3227,
+          -0.3057
+        ],
+        [
+          17.0464,
+          3.5057
+        ],
+        [
+          18.5535,
+          2.8241
+        ]
+      ],
+      "range_m": 16.9848,
+      "rel_vel_xy": [
+        -5.0141,
+        7.7975
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 11.3663,
+      "lateral_gap_m": null,
+      "closing_speed_mps": null,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "fe3d50b9727d4cbdb6a4317653190441",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.3948,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "a661e4cd1f644266a8307b4948082ae7",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v60-80",
+      "num_lidar_pts": 18,
+      "pos_xy": [
+        14.178,
+        -10.8953
+      ],
+      "center_z": 1.0332,
+      "size_wlh": [
+        1.644,
+        4.674,
+        1.535
+      ],
+      "yaw": 1.1035,
+      "footprint_xy": [
+        [
+          14.4969,
+          -8.4385
+        ],
+        [
+          15.9646,
+          -9.1792
+        ],
+        [
+          13.859,
+          -13.352
+        ],
+        [
+          12.3913,
+          -12.6114
+        ]
+      ],
+      "range_m": 17.8807,
+      "rel_vel_xy": [
+        0.8472,
+        6.7871
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 11.0106,
+      "lateral_gap_m": 7.1635,
+      "closing_speed_mps": 6.7871,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        211.123,
+        454.278,
+        626.4988,
+        594.5921
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "ff5fe6127ed74d5297c84be48502dae7",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0859,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "9ca01ff2a1b54d2eafaed768e58783ad",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 6,
+      "pos_xy": [
+        29.3121,
+        -17.3886
+      ],
+      "center_z": 1.5084,
+      "size_wlh": [
+        1.724,
+        4.501,
+        1.549
+      ],
+      "yaw": 1.1373,
+      "footprint_xy": [
+        [
+          29.4752,
+          -14.9842
+        ],
+        [
+          31.0397,
+          -15.7084
+        ],
+        [
+          29.149,
+          -19.7931
+        ],
+        [
+          27.5845,
+          -19.0689
+        ]
+      ],
+      "range_m": 34.0817,
+      "rel_vel_xy": [
+        3.9834,
+        14.0235
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 27.3966,
+      "lateral_gap_m": 13.7092,
+      "closing_speed_mps": 14.0235,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        105.4668,
+        447.8085,
+        326.851,
+        518.7775
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "05ba0b45736d49a09a4911e35303977d",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0676,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "0fdb63ddcc3e4279a4f7a0bb745c4dcf",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v40-60",
+      "num_lidar_pts": 0,
+      "pos_xy": [
+        27.431,
+        -37.7785
+      ],
+      "center_z": 1.0302,
+      "size_wlh": [
+        1.62,
+        4.202,
+        1.653
+      ],
+      "yaw": 1.1699,
+      "footprint_xy": [
+        [
+          27.5051,
+          -35.528
+        ],
+        [
+          28.9966,
+          -36.1602
+        ],
+        [
+          27.3569,
+          -40.029
+        ],
+        [
+          25.8653,
+          -39.3969
+        ]
+      ],
+      "range_m": 46.687,
+      "rel_vel_xy": [
+        13.7245,
+        13.1927
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 38.6872,
+      "lateral_gap_m": 34.253,
+      "closing_speed_mps": 13.1927,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        720.2292,
+        467.9306,
+        843.1299,
+        515.7886
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "abdcec6a0d1d4bfcbaf1058b71080b79",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "7e44b8c21c1a415c86f3bb874c4b01c0",
+      "class_name": "truck",
+      "category_name": "vehicle.truck",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v40-60",
+      "num_lidar_pts": 41,
+      "pos_xy": [
+        35.4851,
+        -6.0994
+      ],
+      "center_z": 1.6931,
+      "size_wlh": [
+        1.879,
+        5.451,
+        2.291
+      ],
+      "yaw": -1.9473,
+      "footprint_xy": [
+        [
+          35.3567,
+          -8.9794
+        ],
+        [
+          33.6093,
+          -8.2886
+        ],
+        [
+          35.6135,
+          -3.2194
+        ],
+        [
+          37.3609,
+          -3.9103
+        ]
+      ],
+      "range_m": 36.0055,
+      "rel_vel_xy": [
+        -1.5306,
+        16.7081
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 29.8141,
+      "lateral_gap_m": 1.9444,
+      "closing_speed_mps": 16.7081,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "cb0cb43b8be94057b1fc2a05929307d5",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.3533,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "d71462c2ae74472bae3adbf7a41b2fc7",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 1,
+      "pos_xy": [
+        30.8749,
+        -26.8538
+      ],
+      "center_z": 1.3674,
+      "size_wlh": [
+        1.935,
+        4.494,
+        1.537
+      ],
+      "yaw": 1.2229,
+      "footprint_xy": [
+        [
+          30.7314,
+          -24.4116
+        ],
+        [
+          32.5505,
+          -25.0713
+        ],
+        [
+          31.0184,
+          -29.2961
+        ],
+        [
+          29.1993,
+          -28.6364
+        ]
+      ],
+      "range_m": 40.9193,
+      "rel_vel_xy": [
+        8.507,
+        14.8371
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 33.154,
+      "lateral_gap_m": 23.1366,
+      "closing_speed_mps": 14.8371,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        398.2713,
+        458.8818,
+        565.4156,
+        512.6099
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "15dd290eb0494e36b0e9ba846e150b56",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "55527032f0174fefa3b051a24707bf08",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 23,
+      "pos_xy": [
+        16.5598,
+        -11.8415
+      ],
+      "center_z": 1.0558,
+      "size_wlh": [
+        1.801,
+        4.766,
+        1.635
+      ],
+      "yaw": 1.1398,
+      "footprint_xy": [
+        [
+          16.7372,
+          -9.3002
+        ],
+        [
+          18.3735,
+          -10.0526
+        ],
+        [
+          16.3825,
+          -14.3828
+        ],
+        [
+          14.7462,
+          -13.6304
+        ]
+      ],
+      "range_m": 20.358,
+      "rel_vel_xy": [
+        1.2956,
+        7.9491
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 13.4525,
+      "lateral_gap_m": 8.0252,
+      "closing_speed_mps": 7.9491,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        171.0571,
+        452.4921,
+        551.3817,
+        583.3795
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "84600f464f544a76bee52536df0294d7",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0672,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "fa6ddc168ffb4ab88b718f719357211e",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v60-80",
+      "num_lidar_pts": 39,
+      "pos_xy": [
+        22.2206,
+        -1.1516
+      ],
+      "center_z": 1.3575,
+      "size_wlh": [
+        1.571,
+        4.313,
+        1.705
+      ],
+      "yaw": 1.1709,
+      "footprint_xy": [
+        [
+          22.3366,
+          1.1405
+        ],
+        [
+          23.7836,
+          0.529
+        ],
+        [
+          22.1047,
+          -3.4438
+        ],
+        [
+          20.6576,
+          -2.8323
+        ]
+      ],
+      "range_m": 22.2505,
+      "rel_vel_xy": [
+        -3.7682,
+        10.7038
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 16.6576,
+      "lateral_gap_m": null,
+      "closing_speed_mps": null,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "2849e86e2dd44869b3339e1975ce2f31",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "77268b95b44a4b89ad17df89479de81c",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 0,
+      "pos_xy": [
+        23.1261,
+        -35.7796
+      ],
+      "center_z": 1.4124,
+      "size_wlh": [
+        1.62,
+        4.202,
+        1.653
+      ],
+      "yaw": 1.1624,
+      "footprint_xy": [
+        [
+          23.2171,
+          -33.5297
+        ],
+        [
+          24.7038,
+          -34.1731
+        ],
+        [
+          23.0351,
+          -38.0295
+        ],
+        [
+          21.5483,
+          -37.3862
+        ]
+      ],
+      "range_m": 42.6028,
+      "rel_vel_xy": [
+        12.7584,
+        11.1451
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 34.5643,
+      "lateral_gap_m": 32.2547,
+      "closing_speed_mps": 11.1451,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        787.8798,
+        453.9676,
+        921.3422,
+        506.7299
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "dabfd669976249e2928b77a685dcde70",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0134,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "e3f3d97fa9564422a37828d01c8a2f5f",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v60-80",
+      "num_lidar_pts": 290,
+      "pos_xy": [
+        6.9966,
+        5.8862
+      ],
+      "center_z": 0.7763,
+      "size_wlh": [
+        1.706,
+        4.125,
+        1.436
+      ],
+      "yaw": -1.9606,
+      "footprint_xy": [
+        [
+          7.0017,
+          3.6543
+        ],
+        [
+          5.4237,
+          4.3026
+        ],
+        [
+          6.9914,
+          8.1181
+        ],
+        [
+          8.5694,
+          7.4698
+        ]
+      ],
+      "range_m": 9.1433,
+      "rel_vel_xy": [
+        -7.0954,
+        3.3911
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 1.4237,
+      "lateral_gap_m": 2.3793,
+      "closing_speed_mps": -3.3911,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "cc4317007eb540b5b74668309a4afab7",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0539,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "1a074d62265a4117964cb47c9a2e4842",
+      "class_name": "motorcycle",
+      "category_name": "vehicle.motorcycle",
+      "attributes": [
+        "cycle.without_rider"
+      ],
+      "is_parked": false,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 6,
+      "pos_xy": [
+        -12.3321,
+        1.5314
+      ],
+      "center_z": 1.0843,
+      "size_wlh": [
+        0.557,
+        1.667,
+        1.339
+      ],
+      "yaw": 1.146,
+      "footprint_xy": [
+        [
+          -12.2423,
+          2.4056
+        ],
+        [
+          -11.7348,
+          2.176
+        ],
+        [
+          -12.4219,
+          0.6572
+        ],
+        [
+          -12.9294,
+          0.8868
+        ]
+      ],
+      "range_m": 12.4268,
+      "rel_vel_xy": [
+        -5.1475,
+        -5.8553
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 5.7348,
+      "lateral_gap_m": null,
+      "closing_speed_mps": null,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "4d2a93ade9d14cb98823490dbf8f9ffa",
+      "motion_state": "stopped",
+      "motion_state_source": "ground_speed",
+      "world_speed_mps": 0.1154,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "outside_conflict_path",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "090067814c7e4bbea134dcd018d2083f",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 0,
+      "pos_xy": [
+        17.5176,
+        -21.1598
+      ],
+      "center_z": 1.2603,
+      "size_wlh": [
+        1.737,
+        4.572,
+        1.765
+      ],
+      "yaw": 1.2452,
+      "footprint_xy": [
+        [
+          17.426,
+          -18.716
+        ],
+        [
+          19.0717,
+          -19.2717
+        ],
+        [
+          17.6093,
+          -23.6035
+        ],
+        [
+          15.9635,
+          -23.0479
+        ]
+      ],
+      "range_m": 27.47,
+      "rel_vel_xy": [
+        5.7938,
+        8.4576
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 19.3368,
+      "lateral_gap_m": 17.441,
+      "closing_speed_mps": 8.4576,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        598.6882,
+        444.9937,
+        830.5152,
+        537.851
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "dc51904a4ebd4e14b4b6c308592a291d",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.005,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "8fba9861aa6d4d14b78c90fbb5372fb2",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v80-100",
+      "num_lidar_pts": 369,
+      "pos_xy": [
+        4.7021,
+        6.4674
+      ],
+      "center_z": 0.7822,
+      "size_wlh": [
+        1.54,
+        4.031,
+        1.568
+      ],
+      "yaw": -2.0188,
+      "footprint_xy": [
+        [
+          4.523,
+          4.3173
+        ],
+        [
+          3.135,
+          4.9843
+        ],
+        [
+          4.8811,
+          8.6175
+        ],
+        [
+          6.2691,
+          7.9505
+        ]
+      ],
+      "range_m": 7.9961,
+      "rel_vel_xy": [
+        -7.3457,
+        2.206
+      ],
+      "zone": "left",
+      "zone_visible": "none",
+      "zone_distance_m": 0.0,
+      "lateral_gap_m": 3.0423,
+      "closing_speed_mps": -2.206,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "4f61d579c6394ee5831bff93200a9662",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.1452,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "ba34f167479c43c69be921c9658a488c",
+      "class_name": "motorcycle",
+      "category_name": "vehicle.motorcycle",
+      "attributes": [
+        "cycle.without_rider"
+      ],
+      "is_parked": false,
+      "nusc_visibility": "v60-80",
+      "num_lidar_pts": 50,
+      "pos_xy": [
+        -8.8641,
+        9.1712
+      ],
+      "center_z": 0.9063,
+      "size_wlh": [
+        0.595,
+        2.368,
+        1.321
+      ],
+      "yaw": -1.9591,
+      "footprint_xy": [
+        [
+          -9.0371,
+          7.9627
+        ],
+        [
+          -9.5878,
+          8.188
+        ],
+        [
+          -8.6912,
+          10.3797
+        ],
+        [
+          -8.1405,
+          10.1544
+        ]
+      ],
+      "range_m": 12.7547,
+      "rel_vel_xy": [
+        -8.7008,
+        -4.1494
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 4.3848,
+      "lateral_gap_m": 6.6877,
+      "closing_speed_mps": 4.1494,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "fa38705cac4040418a5b0799183e2ed0",
+      "motion_state": "stopped",
+      "motion_state_source": "ground_speed",
+      "world_speed_mps": 0.0106,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "outside_conflict_path",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "3eb275ac391e46aa8fad54e18a7b5a8f",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 4,
+      "pos_xy": [
+        24.2758,
+        -2.0714
+      ],
+      "center_z": 1.012,
+      "size_wlh": [
+        1.64,
+        4.902,
+        1.402
+      ],
+      "yaw": -2.0006,
+      "footprint_xy": [
+        [
+          23.9998,
+          -4.6412
+        ],
+        [
+          22.509,
+          -3.9578
+        ],
+        [
+          24.5517,
+          0.4983
+        ],
+        [
+          26.0425,
+          -0.1851
+        ]
+      ],
+      "range_m": 24.364,
+      "rel_vel_xy": [
+        -3.2069,
+        11.667
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 18.509,
+      "lateral_gap_m": null,
+      "closing_speed_mps": null,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "5246102549f847ac9f16f0a728a751d6",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.1225,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "5999098cd1734cea8979dd41bc34b88f",
+      "class_name": "motorcycle",
+      "category_name": "vehicle.motorcycle",
+      "attributes": [
+        "cycle.without_rider"
+      ],
+      "is_parked": false,
+      "nusc_visibility": "v60-80",
+      "num_lidar_pts": 43,
+      "pos_xy": [
+        -11.6898,
+        1.0237
+      ],
+      "center_z": 0.8699,
+      "size_wlh": [
+        0.572,
+        1.961,
+        1.289
+      ],
+      "yaw": -1.9771,
+      "footprint_xy": [
+        [
+          -11.8146,
+          0.01
+        ],
+        [
+          -12.3401,
+          0.2361
+        ],
+        [
+          -11.565,
+          2.0374
+        ],
+        [
+          -11.0395,
+          1.8113
+        ]
+      ],
+      "range_m": 11.7345,
+      "rel_vel_xy": [
+        -4.8045,
+        -5.489
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 5.0395,
+      "lateral_gap_m": null,
+      "closing_speed_mps": null,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "7e75697912fd41ae8f37a8022e20f002",
+      "motion_state": "stopped",
+      "motion_state_source": "ground_speed",
+      "world_speed_mps": 0.0,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "outside_conflict_path",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "fd4ce422e0db4ad3ab978a811ba04d3a",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v60-80",
+      "num_lidar_pts": 12,
+      "pos_xy": [
+        22.9474,
+        -14.6574
+      ],
+      "center_z": 1.2756,
+      "size_wlh": [
+        1.639,
+        4.184,
+        1.604
+      ],
+      "yaw": 1.1192,
+      "footprint_xy": [
+        [
+          23.1229,
+          -12.4175
+        ],
+        [
+          24.5976,
+          -13.1327
+        ],
+        [
+          22.7719,
+          -16.8973
+        ],
+        [
+          21.2971,
+          -16.1821
+        ]
+      ],
+      "range_m": 27.2291,
+      "rel_vel_xy": [
+        2.6111,
+        10.874
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 20.5302,
+      "lateral_gap_m": 11.1425,
+      "closing_speed_mps": 10.874,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        146.7988,
+        449.8204,
+        400.281,
+        542.2789
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "96e7dc15d22347818c9ef976ee6c34ec",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.1911,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "52770232202d4ad1a98ed07d5b4c20b9",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v40-60",
+      "num_lidar_pts": 54,
+      "pos_xy": [
+        1.8035,
+        -14.0781
+      ],
+      "center_z": 0.9741,
+      "size_wlh": [
+        1.771,
+        4.268,
+        1.643
+      ],
+      "yaw": -1.9548,
+      "footprint_xy": [
+        [
+          1.825,
+          -16.3884
+        ],
+        [
+          0.183,
+          -15.7249
+        ],
+        [
+          1.782,
+          -11.7678
+        ],
+        [
+          3.424,
+          -12.4313
+        ]
+      ],
+      "range_m": 14.1932,
+      "rel_vel_xy": [
+        2.3779,
+        0.9653
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 6.9678,
+      "lateral_gap_m": 10.4928,
+      "closing_speed_mps": 0.9653,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        1387.1005,
+        429.6945,
+        1600.0,
+        647.062
+      ],
+      "truncation": 0.5082,
+      "truncated": true,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "ae6f747bb7714578b79449eb9e272f92",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0304,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "8a26f7d33ff04b1a8c8679f8c4a7da91",
+      "class_name": "bus",
+      "category_name": "vehicle.bus.rigid",
+      "attributes": [
+        "vehicle.moving"
+      ],
+      "is_parked": false,
+      "nusc_visibility": "v80-100",
+      "num_lidar_pts": 279,
+      "pos_xy": [
+        -14.249,
+        -13.0323
+      ],
+      "center_z": 2.0465,
+      "size_wlh": [
+        2.883,
+        12.086,
+        3.419
+      ],
+      "yaw": 1.367,
+      "footprint_xy": [
+        [
+          -14.4378,
+          -6.8227
+        ],
+        [
+          -11.6144,
+          -7.4061
+        ],
+        [
+          -14.0602,
+          -19.242
+        ],
+        [
+          -16.8835,
+          -18.6586
+        ]
+      ],
+      "range_m": 19.31,
+      "rel_vel_xy": [
+        2.6088,
+        -3.7511
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 6.1898,
+      "lateral_gap_m": 5.5477,
+      "closing_speed_mps": -3.7511,
+      "ttc_sec": null,
+      "visible_in_camera": false,
+      "bbox_2d": null,
+      "truncation": 1.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "8d6e356f4034431087e42449ce0b5164",
+      "motion_state": "moving",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 3.0424,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "outside_conflict_path",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": null,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "ec5241e32939433baeb2b3955920b28c",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v80-100",
+      "num_lidar_pts": 398,
+      "pos_xy": [
+        5.6528,
+        -7.0387
+      ],
+      "center_z": 0.8228,
+      "size_wlh": [
+        1.672,
+        4.478,
+        1.597
+      ],
+      "yaw": 1.144,
+      "footprint_xy": [
+        [
+          5.8186,
+          -4.6545
+        ],
+        [
+          7.3406,
+          -5.3466
+        ],
+        [
+          5.4869,
+          -9.4229
+        ],
+        [
+          3.9649,
+          -8.7308
+        ]
+      ],
+      "range_m": 9.0276,
+      "rel_vel_xy": [
+        -0.9374,
+        2.7436
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 1.5952,
+      "lateral_gap_m": 3.3795,
+      "closing_speed_mps": 2.7436,
+      "ttc_sec": 1.2318,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        436.6722,
+        450.7684,
+        1200.5961,
+        795.2299
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "MONITOR",
+      "is_interpolated": false,
+      "annotation_token": "94fb4cac56134336a02ed9b2c731db60",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0521,
+      "lateral_ttc_sec": 1.2318,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "MONITOR"
+    },
+    {
+      "track_id": "7a2612095f7840048f58d69a07e836a5",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 76,
+      "pos_xy": [
+        7.9157,
+        -7.7484
+      ],
+      "center_z": 0.7822,
+      "size_wlh": [
+        1.64,
+        4.33,
+        1.396
+      ],
+      "yaw": 1.1796,
+      "footprint_xy": [
+        [
+          7.9832,
+          -5.4343
+        ],
+        [
+          9.4993,
+          -6.0596
+        ],
+        [
+          7.8482,
+          -10.0625
+        ],
+        [
+          6.3321,
+          -9.4371
+        ]
+      ],
+      "range_m": 11.0768,
+      "rel_vel_xy": [
+        -0.6514,
+        3.7551
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 3.9241,
+      "lateral_gap_m": 4.1593,
+      "closing_speed_mps": 3.7551,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        314.441,
+        480.0865,
+        929.4014,
+        711.4859
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "b68233feeea2494c805727c7cf021d1c",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.1232,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    },
+    {
+      "track_id": "ec2a550c52b240d98c9c3bca3d06602f",
+      "class_name": "car",
+      "category_name": "vehicle.car",
+      "attributes": [
+        "vehicle.parked"
+      ],
+      "is_parked": true,
+      "nusc_visibility": "v0-40",
+      "num_lidar_pts": 0,
+      "pos_xy": [
+        16.5684,
+        -33.3292
+      ],
+      "center_z": 0.8745,
+      "size_wlh": [
+        1.803,
+        4.657,
+        1.498
+      ],
+      "yaw": 1.1743,
+      "footprint_xy": [
+        [
+          16.636,
+          -30.8332
+        ],
+        [
+          18.2991,
+          -31.5295
+        ],
+        [
+          16.5007,
+          -35.8252
+        ],
+        [
+          14.8376,
+          -35.1289
+        ]
+      ],
+      "range_m": 37.2202,
+      "rel_vel_xy": [
+        11.5999,
+        8.0053
+      ],
+      "zone": "none",
+      "zone_visible": "none",
+      "zone_distance_m": 28.9378,
+      "lateral_gap_m": 29.5582,
+      "closing_speed_mps": 8.0053,
+      "ttc_sec": null,
+      "visible_in_camera": true,
+      "bbox_2d": [
+        923.814,
+        471.4531,
+        1090.1689,
+        527.6173
+      ],
+      "truncation": 0.0,
+      "truncated": false,
+      "warning_state": "CLEAR",
+      "is_interpolated": false,
+      "annotation_token": "5efc2ccb38104526830078e0552aa41a",
+      "motion_state": "parked",
+      "motion_state_source": "attribute",
+      "world_speed_mps": 0.0,
+      "lateral_ttc_sec": null,
+      "longitudinal_ttc_sec": null,
+      "risk_ttc_sec": null,
+      "ttc_na_reason": "parked_object",
+      "overlaps_truck_body": false,
+      "bottom_clipped": false,
+      "range_reliable": false,
+      "warning_state_uncapped": "CLEAR"
+    }
+  ],
+  "gt_warning_state": "MONITOR",
+  "zone_occupied": {
+    "left": false,
+    "right": true
+  },
+  "visibility_key": "scene-0916|CAM_FRONT_RIGHT",
+  "camera_role": "primary",
+  "is_flipped": false,
+  "zone_occupied_moving": {
+    "left": false,
+    "right": false
+  },
+  "zone_occupied_stopped": {
+    "left": false,
+    "right": false
+  },
+  "zone_occupied_parked": {
+    "left": false,
+    "right": true
+  },
+  "gt_warning_state_uncapped": "WARNING",
+  "fa_subset": false
+}

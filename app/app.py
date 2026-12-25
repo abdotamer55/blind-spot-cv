@@ -31,9 +31,9 @@ st.set_page_config(page_title="Truck Blind-Spot Monitor", page_icon="🚚", layo
 
 def overview() -> None:
     """Landing page: what the application is, the current frame and the run inventory."""
-    st.title("Truck blind-spot monitor")
-    st.caption("Vision-only blind-spot detection, speed estimation and 3D scene · "
-               "Computer Vision course project · schema 2.0")
+    st.title("Overview")
+    st.caption("Truck blind-spot monitor · vision-only blind-spot detection, speed estimation "
+               "and 3D scene · Computer Vision course project · schema 2.0")
 
     selection = sidebar_controls()
     note = provenance_note(selection.get("provenance", "unknown"))
@@ -47,14 +47,14 @@ def overview() -> None:
             left, right = st.columns([3, 2], gap="large")
             run_dir = Path(selection["outputs_dir"]) / selection["scene"] / selection["camera"]
             with left:
-                overlay = run_dir / "overlay_frames" / ("%03d.jpg" % selection["frame_index"])
                 bev = run_dir / "bev" / ("%03d.png" % selection["frame_index"])
-                if overlay.exists():
-                    st.image(str(overlay), caption="Camera overlay of the selected frame "
-                                                   "(stub canvas: the dataset images are not in "
-                                                   "the repository)")
                 if bev.exists():
-                    st.image(str(bev), caption="Bird's-eye view of the same frame")
+                    st.image(str(bev), width=560,
+                             caption="Bird's-eye view of the selected frame: truck, blind-spot "
+                                     "zones, projected footprints and track ids")
+                else:
+                    st.info("No bird's-eye image for this frame. Run "
+                            "`python scripts/run_pipeline.py`.")
             with right:
                 st.markdown("#### Current frame")
                 c1, c2 = st.columns(2)
@@ -101,7 +101,7 @@ def overview() -> None:
 
 
 NAVIGATION = [
-    st.Page(overview, title="Overview", icon="🚚", url_path="overview", default=True),
+    st.Page(overview, title="Overview", icon="🚚", default=True),
     st.Page("pages/1_Data_Explorer.py", title="1 · Data Explorer", icon="🗂️",
             url_path="data-explorer"),
     st.Page("pages/2_Geometry_BEV.py", title="2 · Geometry & BEV", icon="📐",

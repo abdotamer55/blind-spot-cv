@@ -169,10 +169,17 @@ def frame_states(tracks: Dict[str, Any], warnings: Dict[str, Any]) -> List[Dict[
     The merged record is what ``src/scene_3d_open3d.build_scene`` expects: the frame-level
     warning state from the warning model plus the per-target state and kinematics.
     """
-    decisions = {frame["frame_id"]: frame for frame in warnings.get("frames", [])}
+    track_frames = tracks.get("frames", [])
+    warning_frames = warnings.get("frames", [])
+    decisions = {frame["frame_id"]: frame for frame in warning_frames}
     merged: List[Dict[str, Any]] = []
-    for frame in tracks.get("frames", []):
-        decision = decisions.get(frame["frame_id"], {})
+    for index, frame in enumerate(track_frames):
+        # The two files are written frame by frame by the same runner, so position is the
+        # reliable join. The id is the fallback when the two files disagree on length.
+        if len(warning_frames) == len(track_frames):
+            decision = warning_frames[index]
+        else:
+            decision = decisions.get(frame["frame_id"], {})
         state = str(decision.get("state", "CLEAR")).upper()
         targets = []
         for target in frame.get("targets", []):

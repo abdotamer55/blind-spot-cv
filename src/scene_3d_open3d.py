@@ -700,8 +700,9 @@ def plotly_figure(scene: SceneState, height: int = 620, show_grid: bool = True,
     for side, polygon in scene.zones.items():
         fig.add_trace(go.Mesh3d(
             x=[p[0] for p in polygon], y=[p[1] for p in polygon], z=[p[2] for p in polygon],
-            i=[0], j=[1], k=[2], color="rgb(%d,%d,%d)" % tuple(int(c * 255) for c in ZONE_COLORS[side]),
-            opacity=0.22, name="%s blind-spot zone" % side, hoverinfo="name"))
+            i=[0, 0], j=[1, 2], k=[2, 3],
+            color="rgb(%d,%d,%d)" % tuple(int(c * 255) for c in ZONE_COLORS[side]),
+            opacity=0.35, name="%s blind-spot zone" % side, hoverinfo="name"))
 
     if show_grid:
         grid = ground_grid()
@@ -726,15 +727,26 @@ def plotly_figure(scene: SceneState, height: int = 620, show_grid: bool = True,
                                name="trajectory trails", text=trails["text"], hoverinfo="skip",
                                line=dict(color="rgba(60,60,60,0.85)", width=4)))
 
-    eye = camera_eye or {"x": -14.0, "y": -20.0, "z": 14.0}
+    if camera_eye is None:
+        # Same framing rule as the offscreen render: the truck and the zones set the scale,
+        # and the camera sits behind-right and above at a distance that fills the view.
+        # Plotly's camera eye is in normalised scene units (the cube spans about -1..1), not
+        # in metres: 1.9 is a comfortable three-quarter view, 1.25 is Plotly's default.
+        direction = (-0.55, -0.80, 0.58)
+        norm = math.sqrt(sum(component * component for component in direction))
+        eye = {axis: direction[i] / norm * 2.35 for i, axis in enumerate("xyz")}
+    else:
+        eye = camera_eye
     fig.update_layout(
         height=height,
         margin=dict(l=0, r=0, t=28, b=0),
-        title="%s | t=%.1f s | state %s" % (scene.frame_id, scene.time_s, scene.warning_state),
+        title="t = %.1f s · state %s" % (scene.time_s, scene.warning_state),
         scene=dict(
-            xaxis=dict(title="X forward (m)", range=[-9, 13], backgroundcolor="rgb(248,248,250)"),
-            yaxis=dict(title="Y left (m)", range=[-9, 9], backgroundcolor="rgb(248,248,250)"),
-            zaxis=dict(title="Z up (m)", range=[0, 8], backgroundcolor="rgb(248,248,250)"),
+            xaxis=dict(title="X forward (m)", range=[-10.0, 16.0],
+                       backgroundcolor="rgb(248,248,250)"),
+            yaxis=dict(title="Y left (m)", range=[-11.0, 11.0],
+                       backgroundcolor="rgb(248,248,250)"),
+            zaxis=dict(title="Z up (m)", range=[0.0, 9.0], backgroundcolor="rgb(248,248,250)"),
             aspectmode="cube",
             camera=dict(eye=eye, up=dict(x=0, y=0, z=1),
                         center=dict(x=0, y=0, z=0)),

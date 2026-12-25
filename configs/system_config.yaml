@@ -1,0 +1,156 @@
+# System configuration shared by all team members.
+# All lengths are in meters, all times in seconds, unless a key says otherwise.
+
+dataset:
+  name: nuscenes_mini
+  version: v1.0-mini
+  url: https://www.nuscenes.org/data/v1.0-mini.tgz
+  archive_name: v1.0-mini.tgz
+  min_archive_gb: 3.0            # sanity check on the downloaded archive size
+
+# Primary cameras (side and rear-quarter views that define the blind-spot task) and the side
+# each one looks at. Auxiliary cameras are exported in the same schema but never count as
+# blind-spot events and never enter the keypoint baseline.
+cameras: [CAM_FRONT_LEFT, CAM_FRONT_RIGHT, CAM_BACK_LEFT, CAM_BACK_RIGHT]
+auxiliary_cameras: [CAM_FRONT, CAM_BACK]
+camera_side:
+  CAM_FRONT_LEFT: left
+  CAM_BACK_LEFT: left
+  CAM_FRONT_RIGHT: right
+  CAM_BACK_RIGHT: right
+  CAM_FRONT: none                # auxiliary cameras look at neither side
+  CAM_BACK: none
+
+# Virtual truck. The truck frame has its origin on the road under the rear axle.
+# +X forward, +Y left, +Z up.
+truck:
+  length_m: 10.0
+  width_m: 2.55
+  height_m: 3.8
+  rear_overhang_m: 1.5           # assumption: the body extends 1.5 m behind the rear axle
+  # Position of the truck origin expressed in the dataset ego frame (x, y only).
+  origin_in_ego_xy_m: [0.0, 0.0]
+  # Height of the road surface in the ego frame. 'auto' estimates it from annotated vehicles.
+  ground_offset_mode: auto       # auto | manual
+  ground_offset_manual_m: 0.0
+
+# Blind-spot zones as polygons (vertex lists) in the truck frame. Any n-gon is allowed.
+zones:
+  left:  [[-6.0, 1.3], [4.0, 1.3], [4.0, 4.8], [-6.0, 4.8]]
+  right: [[-6.0, -4.8], [4.0, -4.8], [4.0, -1.3], [-6.0, -1.3]]
+  visibility_cell_m: 0.25        # grid resolution used for the camera visibility masks
+  visibility_min_depth_m: 0.5    # cells closer than this along the optical axis are not visible
+  # A cell counts as visible when a point at this height above the road (roughly the middle of a
+  # passenger car body) projects into the image. Ground level is not used because cameras mounted
+  # at about 1.5 m cannot see the road right next to the vehicle, although vehicles there are visible.
+  visibility_ref_height_m: 1.0
+
+# Mapping from dataset category names to the project classes.
+# Categories that are not listed are ignored (pedestrians, bicycles, barriers, ...).
+classes:
+  vehicle.car: car
+  vehicle.emergency.police: car
+  vehicle.truck: truck
+  vehicle.emergency.ambulance: truck
+  vehicle.construction: truck
+  vehicle.trailer: truck
+  vehicle.bus.bendy: bus
+  vehicle.bus.rigid: bus
+  vehicle.motorcycle: motorcycle
+
+ground_truth:
+  include_sweeps: true           # also export camera sweeps (about 12 Hz) with interpolated ground truth
+  max_range_m: 50.0              # ignore annotated objects farther than this from the truck origin
+  velocity_max_time_diff_s: 1.5  # same default as the nuScenes devkit box_velocity
+  near_plane_m: 0.1              # camera near plane used when projecting 3D boxes
+  min_bbox_area_px: 50.0         # minimum visible 2D box area to count an object as visible in a camera
+  truncation_threshold: 0.05     # fraction of the projected box outside the image that marks it truncated
+  zone_min_overlap_m2: 0.05      # minimum footprint overlap with a zone polygon to count as inside
+  min_closing_speed_mps: 0.1     # minimum lateral closing speed for a defined TTC
+  monitor_distance_m: 2.0        # distance to a zone that makes a closing target a MONITOR candidate
+  critical_ttc_s: 2.0            # inside a zone with TTC below this value is CRITICAL
+  ground_estimate_max_range_m: 30.0
+  moving_speed_threshold_mps: 0.5   # world speed above which a vehicle without a motion attribute is 'moving' (m/s)
+  body_overlap_min_m2: 0.05      # footprint area inside the truck body that marks overlaps_truck_body (m^2)
+  corridor_margin_m: 0.5         # zone y-range is widened by this on both sides to form the conflict corridor (m)
+  ttc_horizon_s: 10.0            # risk TTC above this is reported as beyond_horizon (s)
+  bottom_clip_tolerance_px: 1.0  # a 2D box bottom within this many pixels of the image bottom is bottom_clipped (px)
+  tracking_tolerance_m: 0.05     # max cross-camera disagreement of one track at one time (m)
+  tracking_max_range_m: 30.0     # cross-camera consistency is checked up to this range (m); the ego-motion
+                                 # compensation between camera timestamps is first order (speed x dt, yaw from the box)
+
+split:
+  n_test_scenes: 4            # test scenes when the pool has at most scenarios.exhaustive_max_scenes scenes
+  test_fraction: 0.4             # share of test scenes for larger pools
+
+baseline_keypoints:
+  detector_preference: SURF      # SURF (mahotas, then OpenCV contrib), then SIFT, then ORB
+  mahotas_threshold: 0.1         # mahotas SURF interest-point strength threshold (dimensionless)
+  mahotas_max_points: 1024       # maximum keypoints per image
+  opencv_surf_hessian: 400.0     # Hessian threshold of the OpenCV SURF fallback (dimensionless)
+  image_scale: 0.5               # images are shrunk by this factor before detection
+  ratio_test: 0.75               # Lowe ratio test (dimensionless)
+  ransac_reproj_px: 3.0          # RANSAC reprojection threshold (pixels at the scaled image size)
+  min_matches: 8                 # fewer good matches than this means no homography is fitted
+  min_outliers: 12               # frozen after tuning on dev (baseline_thresholds.yaml overrides)
+  min_outlier_ratio: 0.25        # frozen after tuning on dev (baseline_thresholds.yaml overrides)
+  grid_min_outliers: [4, 8, 12, 16, 24, 32]        # tuning grid, outlier count threshold
+  grid_min_outlier_ratio: [0.1, 0.25, 0.4, 0.55]   # tuning grid, outlier share threshold
+  ego_moving_speed_mps: 1.0      # reference predictor 'ego_moving_only' and stationary-ego category (m/s)
+  pair_dt_target_s: 0.25         # time gap between the two frames of each matching pair (s)
+  roi_heights_m: [0.0, 1.6]      # heights used to project the visible zone into the image (m)
+  gallery_max_frames: 12         # false-positive frames saved to the gallery
+
+oracle:
+  range_bins_m: [0, 5, 10, 15, 20, 30, 50]   # range from the truck origin (m)
+  max_ray_range_m: 60.0          # back-projections farther than this from the camera are rejected (m)
+  gate_m: 2.0                    # a range bin is reliable if its p90 footprint distance is below this (m)
+  min_n: 30                      # minimum samples per range bin for a reliability statement
+  mad_scale: 1.4826              # converts the median absolute deviation to a Gaussian sigma
+  # Multiplier applied to the measurement noise of boxes whose bottom touches the image edge. This is
+  # a prior, not a measurement: the contact point of such boxes is not observed.
+  bottom_clipped_noise_multiplier: 3.0
+  class_width_priors_m:          # vehicle width priors for the depth-from-box-width ablation (m)
+    car: 1.9
+    truck: 2.5
+    bus: 2.55
+    motorcycle: 0.8
+
+# Parameters of the scenario table (Step 0) and the split search.
+scenarios:
+  min_events: 3                  # categories with fewer track events than this are flagged as data gaps
+  lateral_passing_min_frames: 3  # primary-camera frames a moving track must stay inside a zone
+  lateral_passing_min_rel_vx_mps: 0.5   # minimum |relative x velocity| for lateral passing (m/s)
+  cut_in_max_gap_m: 3.0          # lateral gap below which a closing moving track counts as a cut-in (m)
+  max_test_scene_event_share: 0.5  # no scene may hold more than this share of the test event frames
+  exhaustive_max_scenes: 14      # up to this many scenes the split search is exhaustive
+  local_search_iterations: 4000  # iterations of the seeded local search for larger pools
+  seed: 20260601                 # seed of the local search (deterministic)
+
+# Partial nuScenes trainval support. The URLs are REQUIRED to run the trainval scripts and must be
+# copied from the official nuScenes download page (https://www.nuscenes.org/nuscenes#download,
+# login needed). They are intentionally left unset here: the scripts stop with a clear message
+# until they are filled in. Nothing is guessed and no third-party mirror is used.
+trainval:
+  metadata_url: https://d36yt3mvayqw5m.cloudfront.net/public/v1.0/v1.0-trainval_meta.tgz   # v1.0-trainval_meta.tgz, from the official page
+  blob_urls:                     # v1.0-trainval0X_blobs.tgz parts 1 to 4, from the official page
+    - https://motional-nuscenes.s3.amazonaws.com/public/v1.0/v1.0-trainval01_blobs.tgz
+    - https://motional-nuscenes.s3.amazonaws.com/public/v1.0/v1.0-trainval02_blobs.tgz
+    - https://d36yt3mvayqw5m.cloudfront.net/public/v1.0/v1.0-trainval03_blobs.tgz
+    - https://motional-nuscenes.s3.amazonaws.com/public/v1.0/v1.0-trainval04_blobs.tgz
+  n_scenes: 40                   # scenes to select for the camera subset
+  target_events_per_category: 30 # coverage each scenario category should reach in the selection
+  max_gb: 60.0                   # compressed gigabytes read from the archives before stopping (GB)
+
+# Virtual KITTI 2 (separate geometry experiment, never merged with nuScenes tables). The values set
+# to null are REQUIRED and validated at runtime; take them from the dataset page after registering
+# at NAVER LABS Europe. Nothing is guessed.
+vkitti2:
+  frame_rate_hz: null            # frame rate of the sequences (Hz)
+  image_size: null               # [width, height] in pixels, used when no RGB image is available to read it from
+  classes:                       # Virtual KITTI 2 label -> project class (others are excluded)
+    Car: car
+    Van: car
+    Truck: truck
+  hypothesis_max_rows: 400       # rows used to pick the box convention by 2D box overlap
+  min_box_px: 4                  # smallest 2D box side that counts as visible (px)

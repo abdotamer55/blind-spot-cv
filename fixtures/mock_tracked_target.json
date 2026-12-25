@@ -1,0 +1,34 @@
+{
+  "track_id": 1,
+  "label": "car",
+  "pos_xy": [
+    -3.2,
+    2.9
+  ],
+  "vel_xy": [
+    0.5,
+    -0.8
+  ],
+  "box_3d": {
+    "center_xyz": [
+      -3.2,
+      2.9,
+      0.75
+    ],
+    "size_wlh": [
+      1.9,
+      4.5,
+      1.5
+    ],
+    "yaw": 0.02,
+    "label": "car"
+  },
+  "zone": "left",
+  "lateral_gap_m": 1.6,
+  "truncated": false,
+  "ttc_sec": 2.0,
+  "motion_state": "moving",
+  "lateral_ttc_sec": 2.0,
+  "longitudinal_ttc_sec": null,
+  "risk_ttc_sec": 2.0
+}

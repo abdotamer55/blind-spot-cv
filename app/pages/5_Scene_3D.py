@@ -124,8 +124,8 @@ with video_col:
         st.caption("`scene3d.mp4` — offscreen Open3D render of every frame of this run, "
                    "the same geometry the interactive view above draws.")
     else:
-        st.info("No `scene3d.mp4` for this run. Re-run the pipeline without `--no-video`, or "
-                "with OpenCV installed, to produce it.")
+        st.info("No `scene3d.mp4` video for this run (the real results do not include one). "
+                "The interactive 3D view above shows the same frames.")
 
 with data_col:
     st.markdown("##### Files this page reads")

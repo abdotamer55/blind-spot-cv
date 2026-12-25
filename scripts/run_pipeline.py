@@ -513,6 +513,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         parser.error("no frame for scene %s and camera %s in %s" % (scene, camera, fixture))
 
     out_root = Path(args.out_dir)
+    index_path = out_root / "index.json"
+    if (not args.synthetic and args.provenance != "real" and index_path.exists()
+            and json.loads(index_path.read_text()).get("provenance") == "real"):
+        parser.error("%s holds real results; this stub runner will not overwrite them "
+                     "(choose another --out-dir)" % out_root)
     if args.synthetic and "synthetic_runs" not in out_root.parts:
         out_root = out_root / "synthetic_runs"
     sequence = roll_sequence(frames[0], max(1, args.frames), args.dt_s)

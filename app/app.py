@@ -54,7 +54,7 @@ def overview() -> None:
                                      "zones, projected footprints and track ids")
                 else:
                     st.info("No bird's-eye image for this frame. Run "
-                            "`python scripts/run_pipeline.py`.")
+                            "`python scripts/render_bev.py`.")
             with right:
                 st.markdown("#### Current frame")
                 c1, c2 = st.columns(2)
@@ -85,13 +85,13 @@ def overview() -> None:
             st.dataframe(pd.DataFrame(runs)[["scene", "camera", "n_frames", "provenance"]],
                          hide_index=True, use_container_width=True)
         else:
-            st.info("No runs yet. Run `python scripts/run_pipeline.py`.")
-        st.caption("Listed in `outputs/index.json`, written by `scripts/run_pipeline.py`.")
+            st.info("No runs yet. See README.md for how to produce the outputs.")
+        st.caption("Listed in `outputs/index.json`, the index of the results in `outputs/`.")
 
     with st.expander("How to run this application", expanded=False):
         st.code(
             "pip install -r requirements.txt\n"
-            "python scripts/run_pipeline.py --frames 12     # writes outputs/\n"
+            "python scripts/render_bev.py                   # bird's-eye images from outputs/\n"
             "streamlit run app/app.py                       # opens the five pages",
             language="bash")
         st.markdown(

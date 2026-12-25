@@ -106,6 +106,8 @@ with tab_frame:
         else:
             mask = box_silhouette_mask(K, T, [o["pos_xy"][0], o["pos_xy"][1], o["center_z"]],
                                        o["size_wlh"], o["yaw"], (W, H))
+        if mask is None:              # the projected box does not fall inside the image
+            continue
         if noise != "none":
             mask = degrade_mask(mask, rng, noise)
         cleaned = refine_mask(mask) if do_refine else mask

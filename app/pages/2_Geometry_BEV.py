@@ -130,9 +130,9 @@ with tab_frame:
                caption="Yellow = cleaned mask, red dot = contact point used for the road ray.")
 
     fig, ax = plt.subplots(figsize=(5, 6))
-    for name, poly in cfg["zones"].items() if isinstance(cfg.get("zones"), dict) else []:
-        pts = np.array(poly)
-        ax.fill(pts[:, 1], pts[:, 0], alpha=0.15, label=name)
+    for name, poly in zones.items():
+        pts = np.array(poly.exterior.coords)
+        ax.fill(-pts[:, 1], pts[:, 0], alpha=0.15, label=name)
     for o, est in estimates:
         cx, cy = o["pos_xy"]
         ax.plot(-cy, cx, "go")

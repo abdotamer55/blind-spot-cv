@@ -36,3 +36,4 @@ venv/
 weights/
 yolo_work/
 *.pt
+!models/yolov8n_seg_truck.pt

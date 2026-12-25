@@ -18,7 +18,7 @@ if str(ROOT) not in sys.path:
 import pandas as pd                      # noqa: E402
 import streamlit as st                   # noqa: E402
 
-from app.app import (frame_states, load_tracks, load_warnings, provenance_note,  # noqa: E402
+from src.app_io import (frame_states, load_tracks, load_warnings, provenance_note,  # noqa: E402
                      require_outputs, scene_state, sidebar_controls)
 from src.scene_3d_open3d import STATE_COLORS, STATE_LABELS, plotly_figure  # noqa: E402
 

@@ -1,0 +1,17 @@
+{
+  "frame_id": "mock_frame_0001",
+  "state": "WARNING",
+  "state_probs": {
+    "CLEAR": 0.05,
+    "MONITOR": 0.15,
+    "WARNING": 0.6,
+    "CRITICAL": 0.2
+  },
+  "active_zones": [
+    "left"
+  ],
+  "min_ttc_sec": 2.0,
+  "target_ids": [
+    1
+  ]
+}

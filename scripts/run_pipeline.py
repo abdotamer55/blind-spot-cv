@@ -307,6 +307,9 @@ def roll_sequence(frame: Dict[str, Any], n_frames: int, dt_s: float) -> List[Dic
     frames = []
     for step in range(n_frames):
         clone = json.loads(json.dumps(frame))
+        # The rolled frames come from one keyframe, so the frame id has to be made unique:
+        # the app merges tracks.json and warnings.json on it.
+        clone["frame_id"] = "%s#%02d" % (frame["frame_id"], step)
         clone["frame_index"] = int(frame["frame_index"]) + step
         clone["timestamp_us"] = int(frame["timestamp_us"]) + int(round(step * dt_s * 1e6))
         clone["time_s"] = round(float(frame["time_s"]) + step * dt_s, 3)
@@ -350,14 +353,17 @@ def render_overlay(frame: Dict[str, Any], targets: Sequence[Dict[str, Any]], out
         bgr = (int(colour[2] * 255), int(colour[1] * 255), int(colour[0] * 255))
         x1, y1, x2, y2 = [int(round(v * scale)) for v in obj["bbox_2d"]]
         cv2.rectangle(canvas, (x1, y1), (x2, y2), bgr, 2)
-        cv2.putText(canvas, "%d %s" % (target["track_id"], target.get("warning_state", "")),
-                    (x1 + 2, max(y1 - 4, 10)), cv2.FONT_HERSHEY_SIMPLEX, 0.45, bgr, 1, cv2.LINE_AA)
+        # Label only the vehicles that matter - inside a zone, or not CLEAR. Labelling all
+        # 46 annotations turns the frame into unreadable text.
+        if target.get("zone", "none") != "none" or target.get("warning_state", "CLEAR") != "CLEAR":
+            cv2.putText(canvas, "%d %s" % (target["track_id"], target.get("warning_state", "")),
+                        (x1 + 2, max(y1 - 4, 10)), cv2.FONT_HERSHEY_SIMPLEX, 0.45, bgr, 1, cv2.LINE_AA)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     cv2.imwrite(str(out_path), canvas)
 
 
 def render_bev(frame: Dict[str, Any], targets: Sequence[Dict[str, Any]], cfg: Dict[str, Any],
-               out_path: Path) -> None:
+               out_path: Path, state: str = "") -> None:
     """Bird's-eye view: truck, blind-spot polygons, footprints and trails."""
     import matplotlib
     matplotlib.use("Agg")
@@ -395,8 +401,7 @@ def render_bev(frame: Dict[str, Any], targets: Sequence[Dict[str, Any]], cfg: Di
     ax.set_xlabel("Y left (m)")
     ax.set_ylabel("X forward (m)")
     ax.set_aspect("equal")
-    ax.set_title("BEV t=%.2f s | state %s" % (frame["time_s"], targets[0].get("frame_state", "")
-                                              if targets else ""), fontsize=8)
+    ax.set_title("BEV · t = %.2f s · state %s" % (frame["time_s"], state or "n/a"), fontsize=9)
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path)
@@ -428,7 +433,8 @@ def run_one(scene: str, camera: str, frames: List[Dict[str, Any]], out_root: Pat
             trail = trails.setdefault(str(target["track_id"]), [])
             trail.append([float(target["pos_xy"][0]), float(target["pos_xy"][1])])
         render_overlay(frame, targets, target_dir / "overlay_frames" / ("%03d.jpg" % index))
-        render_bev(frame, targets, cfg, target_dir / "bev" / ("%03d.png" % index))
+        render_bev(frame, targets, cfg, target_dir / "bev" / ("%03d.png" % index),
+                   state=decision["state"])
         track_frames.append({"frame_id": frame["frame_id"], "time_s": frame["time_s"],
                              "targets": [{key: value for key, value in target.items()
                                           if key in TrackedTarget.__dataclass_fields__}

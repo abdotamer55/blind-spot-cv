@@ -16,7 +16,7 @@ if str(ROOT) not in sys.path:
 import pandas as pd                                  # noqa: E402
 import streamlit as st                               # noqa: E402
 
-from app.app import PAGE_INPUTS, PAGES, load_index, require_outputs, sidebar_controls  # noqa: E402
+from src.app_io import PAGE_INPUTS, PAGES, load_index, require_outputs, sidebar_controls  # noqa: E402
 
 PAGE = "1 · Data Explorer"
 _name, _file, owner, role, what = next(page for page in PAGES if page[0] == PAGE)

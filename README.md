@@ -58,6 +58,7 @@ blind-spot-cv/
 ├── fixtures/                      frozen mock fixtures, one per schema
 ├── src/
 │   ├── schemas.py                 frozen data contracts (schema 2.0)
+│   ├── app_io.py                  M5  ← shared app state: loaders, sidebar, frame merge
 │   ├── adapt_dataset.py           M1
 │   ├── baseline_keypoints.py      M1
 │   ├── morphology_geometry.py     M2
@@ -175,8 +176,12 @@ replaces their own file; nothing else has to change.
 * **`scripts/run_pipeline.py`** - the end-to-end runner: stages, CLI (`--scene`, `--camera`,
   `--frames`, `--fps`, `--no-video`, `--no-html`, `--out-dir`, `--synthetic`), the `outputs/`
   layout, `index.json`, and the provenance stamp on every artifact.
-* **`app/app.py`** - the Streamlit shell: `st.cache_data` loaders, the shared
-  scene/camera/frame sidebar in `st.session_state`, the run inventory, and the page directory.
+* **`app/app.py`** - the Streamlit shell: `st.navigation` over the six entries (Overview plus
+  the five pages), so the sidebar reads like a product and not like a folder listing.
+* **`src/app_io.py`** - the shared state every page imports: the `st.cache_data` loaders, the
+  scene/camera/frame sidebar kept in `st.session_state`, the page directory and the frame
+  merge. It lives in `src/` on purpose: when Streamlit runs `app/app.py` the module name
+  `app` belongs to that running script, so a page could not import `app.app`.
 * **`app/pages/5_Scene_3D.py`** - Page 5: the Plotly 3D view synchronized with the frame
   slider, the per-frame readout and vehicle table, the warning timeline and the rendered MP4.
 * **Repository scaffolding** - `README.md`, `CONTRIBUTING.md`, `requirements.txt`,

@@ -1,0 +1,31 @@
+{
+  "frame_id": "mock_frame_0001",
+  "ground_points_xy": [
+    [
+      -3.4,
+      3.1
+    ]
+  ],
+  "truncated_flags": [
+    false
+  ],
+  "vehicle_3d_boxes": [
+    {
+      "center_xyz": [
+        -3.2,
+        2.9,
+        0.75
+      ],
+      "size_wlh": [
+        1.9,
+        4.5,
+        1.5
+      ],
+      "yaw": 0.02,
+      "label": "car"
+    }
+  ],
+  "zone_hits": [
+    "left"
+  ]
+}

@@ -1,0 +1,10 @@
+source,gate_m,noise,id_switches,tracked,total,speed_samples,speed_mae_raw,speed_mae_kalman
+gt,2.0,by range,27,1559,1943,1253,0.15,0.19
+detector,2.0,by range,91,598,888,380,1.55,1.2
+detector,2.0,constant 2.34,90,593,888,375,1.55,1.21
+gt,3.0,by range,32,1564,1943,1260,0.18,0.23
+detector,3.0,by range,66,624,888,434,1.81,1.33
+detector,3.0,constant 2.34,68,626,888,439,1.95,1.53
+gt,5.0,by range,36,1568,1943,1271,0.27,0.33
+detector,5.0,by range,73,667,888,505,2.5,1.79
+detector,5.0,constant 2.34,69,667,888,510,2.63,1.88

@@ -1,0 +1,286 @@
+{
+  "provenance": "real",
+  "stub_stages": [],
+  "runs": [
+    {
+      "scene": "scene-0061",
+      "camera": "CAM_BACK_LEFT",
+      "n_frames": 39,
+      "provenance": "real",
+      "path": "scene-0061/CAM_BACK_LEFT"
+    },
+    {
+      "scene": "scene-0061",
+      "camera": "CAM_BACK_RIGHT",
+      "n_frames": 39,
+      "provenance": "real",
+      "path": "scene-0061/CAM_BACK_RIGHT"
+    },
+    {
+      "scene": "scene-0061",
+      "camera": "CAM_FRONT_LEFT",
+      "n_frames": 39,
+      "provenance": "real",
+      "path": "scene-0061/CAM_FRONT_LEFT"
+    },
+    {
+      "scene": "scene-0061",
+      "camera": "CAM_FRONT_RIGHT",
+      "n_frames": 39,
+      "provenance": "real",
+      "path": "scene-0061/CAM_FRONT_RIGHT"
+    },
+    {
+      "scene": "scene-0103",
+      "camera": "CAM_BACK_LEFT",
+      "n_frames": 40,
+      "provenance": "real",
+      "path": "scene-0103/CAM_BACK_LEFT"
+    },
+    {
+      "scene": "scene-0103",
+      "camera": "CAM_BACK_RIGHT",
+      "n_frames": 40,
+      "provenance": "real",
+      "path": "scene-0103/CAM_BACK_RIGHT"
+    },
+    {
+      "scene": "scene-0103",
+      "camera": "CAM_FRONT_LEFT",
+      "n_frames": 40,
+      "provenance": "real",
+      "path": "scene-0103/CAM_FRONT_LEFT"
+    },
+    {
+      "scene": "scene-0103",
+      "camera": "CAM_FRONT_RIGHT",
+      "n_frames": 40,
+      "provenance": "real",
+      "path": "scene-0103/CAM_FRONT_RIGHT"
+    },
+    {
+      "scene": "scene-0553",
+      "camera": "CAM_BACK_LEFT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-0553/CAM_BACK_LEFT"
+    },
+    {
+      "scene": "scene-0553",
+      "camera": "CAM_BACK_RIGHT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-0553/CAM_BACK_RIGHT"
+    },
+    {
+      "scene": "scene-0553",
+      "camera": "CAM_FRONT_LEFT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-0553/CAM_FRONT_LEFT"
+    },
+    {
+      "scene": "scene-0553",
+      "camera": "CAM_FRONT_RIGHT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-0553/CAM_FRONT_RIGHT"
+    },
+    {
+      "scene": "scene-0655",
+      "camera": "CAM_BACK_LEFT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-0655/CAM_BACK_LEFT"
+    },
+    {
+      "scene": "scene-0655",
+      "camera": "CAM_BACK_RIGHT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-0655/CAM_BACK_RIGHT"
+    },
+    {
+      "scene": "scene-0655",
+      "camera": "CAM_FRONT_LEFT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-0655/CAM_FRONT_LEFT"
+    },
+    {
+      "scene": "scene-0655",
+      "camera": "CAM_FRONT_RIGHT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-0655/CAM_FRONT_RIGHT"
+    },
+    {
+      "scene": "scene-0757",
+      "camera": "CAM_BACK_LEFT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-0757/CAM_BACK_LEFT"
+    },
+    {
+      "scene": "scene-0757",
+      "camera": "CAM_BACK_RIGHT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-0757/CAM_BACK_RIGHT"
+    },
+    {
+      "scene": "scene-0757",
+      "camera": "CAM_FRONT_LEFT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-0757/CAM_FRONT_LEFT"
+    },
+    {
+      "scene": "scene-0757",
+      "camera": "CAM_FRONT_RIGHT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-0757/CAM_FRONT_RIGHT"
+    },
+    {
+      "scene": "scene-0796",
+      "camera": "CAM_BACK_LEFT",
+      "n_frames": 40,
+      "provenance": "real",
+      "path": "scene-0796/CAM_BACK_LEFT"
+    },
+    {
+      "scene": "scene-0796",
+      "camera": "CAM_BACK_RIGHT",
+      "n_frames": 40,
+      "provenance": "real",
+      "path": "scene-0796/CAM_BACK_RIGHT"
+    },
+    {
+      "scene": "scene-0796",
+      "camera": "CAM_FRONT_LEFT",
+      "n_frames": 40,
+      "provenance": "real",
+      "path": "scene-0796/CAM_FRONT_LEFT"
+    },
+    {
+      "scene": "scene-0796",
+      "camera": "CAM_FRONT_RIGHT",
+      "n_frames": 40,
+      "provenance": "real",
+      "path": "scene-0796/CAM_FRONT_RIGHT"
+    },
+    {
+      "scene": "scene-0916",
+      "camera": "CAM_BACK_LEFT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-0916/CAM_BACK_LEFT"
+    },
+    {
+      "scene": "scene-0916",
+      "camera": "CAM_BACK_RIGHT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-0916/CAM_BACK_RIGHT"
+    },
+    {
+      "scene": "scene-0916",
+      "camera": "CAM_FRONT_LEFT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-0916/CAM_FRONT_LEFT"
+    },
+    {
+      "scene": "scene-0916",
+      "camera": "CAM_FRONT_RIGHT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-0916/CAM_FRONT_RIGHT"
+    },
+    {
+      "scene": "scene-1077",
+      "camera": "CAM_BACK_LEFT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-1077/CAM_BACK_LEFT"
+    },
+    {
+      "scene": "scene-1077",
+      "camera": "CAM_BACK_RIGHT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-1077/CAM_BACK_RIGHT"
+    },
+    {
+      "scene": "scene-1077",
+      "camera": "CAM_FRONT_LEFT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-1077/CAM_FRONT_LEFT"
+    },
+    {
+      "scene": "scene-1077",
+      "camera": "CAM_FRONT_RIGHT",
+      "n_frames": 41,
+      "provenance": "real",
+      "path": "scene-1077/CAM_FRONT_RIGHT"
+    },
+    {
+      "scene": "scene-1094",
+      "camera": "CAM_BACK_LEFT",
+      "n_frames": 40,
+      "provenance": "real",
+      "path": "scene-1094/CAM_BACK_LEFT"
+    },
+    {
+      "scene": "scene-1094",
+      "camera": "CAM_BACK_RIGHT",
+      "n_frames": 40,
+      "provenance": "real",
+      "path": "scene-1094/CAM_BACK_RIGHT"
+    },
+    {
+      "scene": "scene-1094",
+      "camera": "CAM_FRONT_LEFT",
+      "n_frames": 40,
+      "provenance": "real",
+      "path": "scene-1094/CAM_FRONT_LEFT"
+    },
+    {
+      "scene": "scene-1094",
+      "camera": "CAM_FRONT_RIGHT",
+      "n_frames": 40,
+      "provenance": "real",
+      "path": "scene-1094/CAM_FRONT_RIGHT"
+    },
+    {
+      "scene": "scene-1100",
+      "camera": "CAM_BACK_LEFT",
+      "n_frames": 40,
+      "provenance": "real",
+      "path": "scene-1100/CAM_BACK_LEFT"
+    },
+    {
+      "scene": "scene-1100",
+      "camera": "CAM_BACK_RIGHT",
+      "n_frames": 40,
+      "provenance": "real",
+      "path": "scene-1100/CAM_BACK_RIGHT"
+    },
+    {
+      "scene": "scene-1100",
+      "camera": "CAM_FRONT_LEFT",
+      "n_frames": 40,
+      "provenance": "real",
+      "path": "scene-1100/CAM_FRONT_LEFT"
+    },
+    {
+      "scene": "scene-1100",
+      "camera": "CAM_FRONT_RIGHT",
+      "n_frames": 40,
+      "provenance": "real",
+      "path": "scene-1100/CAM_FRONT_RIGHT"
+    }
+  ]
+}

@@ -1,62 +1,41 @@
-"""Page 4 placeholder - owner: Member 4 (Markov warning model and evaluation).
-
-Member 4 replaces this file with the real Warning & Evaluation page. The shell, the shared
-sidebar and the cached loaders already live in ``app/app.py``.
-
-Run on its own with:  streamlit run app/pages/4_Warning_Evaluation.py
-"""
+"""Page 4 (Member 4): warning timeline (ground truth, rule FSM, Markov), TTC curve and metric tables."""
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+import pandas as pd
+import streamlit as st
 
-import pandas as pd                                  # noqa: E402
-import streamlit as st                               # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from src.app_io import load_warnings, require_outputs, sidebar_controls     # noqa: E402
 
-from src.app_io import (PAGE_INPUTS, PAGES, load_metrics, load_warnings,  # noqa: E402
-                     require_outputs, sidebar_controls)
-
-PAGE = "4 · Warning & Evaluation"
-_name, _file, owner, role, what = next(page for page in PAGES if page[0] == PAGE)
-
-st.set_page_config(page_title="Warning and Evaluation", page_icon="🚨", layout="wide")
-st.title(PAGE)
-st.caption("Owner: %s · %s" % (owner, role))
-
+st.set_page_config(page_title="Warning and Evaluation", layout="wide")
+st.title("Warning and Evaluation")
 selection = sidebar_controls()
 require_outputs(selection)
+out_dir = Path(selection["outputs_dir"])
+rows = load_warnings(selection["outputs_dir"], selection["scene"], selection["camera"])["frames"]
+if rows and "gt_state" not in rows[0]:
+    st.info("This run has no ground-truth warning states (stub run). Convert the real results with scripts/convert_outputs.py.")
+    st.stop()
+levels = {"CLEAR": 0, "MONITOR": 1, "WARNING": 2, "CRITICAL": 3}
 
-st.info("**Placeholder.** %s replaces this file with the real page. The shell, the shared "
-        "sidebar and the cached loaders already work, so the real page only adds content."
-        % owner, icon="🧩")
-st.markdown("**What this page will show.** " + what)
+st.subheader("Warning level over time (0 CLEAR, 1 MONITOR, 2 WARNING, 3 CRITICAL)")
+data = pd.DataFrame([{"time (s)": r["time_s"], "ground truth": levels[r["gt_state"]],
+                      "rule FSM": levels[r["fsm_state"]], "Markov": levels[r["state"]]} for r in rows])
+st.line_chart(data.set_index("time (s)"))
 
-warnings = load_warnings(selection["outputs_dir"], selection["scene"], selection["camera"])
-frames = warnings.get("frames", [])
-left, right = st.columns([1.2, 1.0], gap="large")
-with left:
-    st.markdown("##### Warning decisions in this run")
-    if frames:
-        table = pd.DataFrame([{"frame_id": f["frame_id"], "state": f["state"],
-                               "active zones": ", ".join(f.get("active_zones") or []) or "none",
-                               "min TTC (s)": f.get("min_ttc_sec"),
-                               "targets": len(f.get("target_ids", []))} for f in frames])
-        st.dataframe(table, hide_index=True, height=280, use_container_width=True)
-    else:
-        st.info("No warning decisions for this run yet.")
-with right:
-    st.markdown("##### Metrics table")
-    metrics = load_metrics(selection["outputs_dir"])
-    if metrics.empty:
-        st.caption("`outputs/metrics.csv` has headers only: metrics need the real detector, "
-                   "tracker and warning model. Member 4 fills it in.")
-    else:
-        st.dataframe(metrics.head(20), hide_index=True, use_container_width=True)
-    st.markdown("##### Files it reads")
-    for path in PAGE_INPUTS[PAGE]:
-        st.markdown("- `%s`" % path)
+st.subheader("Minimum time to collision (s)")
+curve = pd.DataFrame([{"time (s)": r["time_s"], "TTC": r["min_ttc_sec"]} for r in rows]).set_index("time (s)")
+if curve["TTC"].notna().any():
+    st.line_chart(curve)
+else:
+    st.info("No closing target in this sequence.")
 
-st.markdown("---")
-st.code("streamlit run app/pages/4_Warning_Evaluation.py", language="bash")
+st.subheader("Metrics")
+if (out_dir / "metrics.csv").exists():
+    metrics = pd.read_csv(out_dir / "metrics.csv")
+    scene = selection["scene"]
+    st.dataframe(metrics[metrics["group"].isin(["all", scene])])
+for table in sorted((out_dir / "ablations").glob("*.csv")):
+    with st.expander(table.stem):
+        st.dataframe(pd.read_csv(table))

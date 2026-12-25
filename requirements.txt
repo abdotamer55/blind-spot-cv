@@ -1,0 +1,28 @@
+# Pinned ranges, not exact pins: the project runs on a laptop or on Google Colab.
+numpy>=1.24,<3
+pandas>=2.0
+matplotlib>=3.7
+scipy>=1.10
+pyyaml>=6.0
+shapely>=2.0
+tqdm>=4.66
+
+# 3D scene and web application (Member 5)
+open3d>=0.18
+plotly>=5.18
+streamlit>=1.30
+
+# Detection and tracking (Member 3); ultralytics brings its own OpenCV and torch.
+ultralytics>=8.1
+# opencv-contrib-python gives the SURF fallback the blueprint asks for. On a headless
+# machine (Colab, CI) use opencv-contrib-python-headless instead: the pipeline and the app
+# only need imread / imwrite / VideoWriter, which both builds provide.
+opencv-contrib-python>=4.8
+
+# Data adaptation (Member 1). nuscenes-devkit pins numpy<2, so install it with --no-deps
+# when your environment already has numpy 2.
+nuscenes-devkit>=1.1
+mahotas>=1.4
+
+# Tests
+pytest>=7.4

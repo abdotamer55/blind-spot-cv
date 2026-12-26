@@ -1,0 +1,12 @@
+source,matcher,gate_m,noise,id_switches,tracked,total,speed_samples,speed_mae_raw,speed_mae_kalman
+gt,BEV Hungarian,2.0,by range,27,1559,1943,1253,0.15,0.19
+detector,BEV Hungarian,2.0,by range,250,905,1390,536,1.72,1.39
+detector,BEV Hungarian,2.0,constant 1.88,237,901,1390,516,1.74,1.4
+gt,BEV Hungarian,3.0,by range,32,1564,1943,1260,0.18,0.23
+detector,BEV Hungarian,3.0,by range,227,982,1390,671,2.36,1.85
+detector,BEV Hungarian,3.0,constant 1.88,229,981,1390,675,2.39,1.87
+gt,BEV Hungarian,5.0,by range,36,1568,1943,1271,0.27,0.33
+detector,BEV Hungarian,5.0,by range,196,1049,1390,808,3.11,2.35
+detector,BEV Hungarian,5.0,constant 1.88,193,1045,1390,803,3.15,2.41
+detector,ByteTrack,,by range,217,744,1390,642,5.89,5.08
+oracle,BEV Hungarian,3.0,by range,157,1539,1990,1165,2.01,1.67

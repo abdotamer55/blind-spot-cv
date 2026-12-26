@@ -1,0 +1,2 @@
+model,scenes,objects,TP,FP,precision,recall
+coco_uncustomised_val,scene-0553,279,173,235,0.424,0.62

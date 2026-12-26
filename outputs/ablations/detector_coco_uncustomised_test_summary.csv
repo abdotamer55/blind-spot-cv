@@ -1,0 +1,2 @@
+model,scenes,objects,TP,FP,precision,recall
+coco_uncustomised_test,scene-0103 scene-0655 scene-0757 scene-1094,2211,931,772,0.547,0.421

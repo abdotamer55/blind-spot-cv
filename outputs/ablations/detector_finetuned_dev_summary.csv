@@ -1,0 +1,2 @@
+model,scenes,objects,TP,FP,precision,recall
+finetuned_dev,scene-0061 scene-0553 scene-0796 scene-0916 scene-1077 scene-1100,2788,1627,338,0.828,0.584

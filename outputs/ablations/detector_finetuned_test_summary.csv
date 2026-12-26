@@ -1,0 +1,2 @@
+model,scenes,objects,TP,FP,precision,recall
+finetuned_test,scene-0103 scene-0655 scene-0757 scene-1094,2211,1108,402,0.734,0.501

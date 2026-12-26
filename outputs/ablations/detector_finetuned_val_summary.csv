@@ -1,0 +1,2 @@
+model,scenes,objects,TP,FP,precision,recall
+finetuned_val,scene-0553,279,178,118,0.601,0.638

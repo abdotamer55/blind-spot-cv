@@ -27,7 +27,7 @@ mahotas>=1.4
 # Tests
 pytest>=7.4
 
-# Added at integration (Tasks 1-4)
+# Added at integration (real modules from the team, Tasks 1-4)
 lap
 pyquaternion   # synthetic fixture used by the tests
 nbformat

@@ -1,0 +1,4 @@
+predictor,frames,positives,precision,recall,f1
+detector_pipeline,944,183,0.965,0.749,0.843
+keypoint_baseline,944,183,0.133,0.404,0.201
+always_positive,944,183,0.194,1.0,0.325

@@ -40,7 +40,14 @@ with st.sidebar:
     dataroot = Path(st.text_input("Dataset root (images)", DEFAULT_DATAROOT))
 
 if not (adapted_dir / "manifest.json").exists():
-    st.error("No adapted data found in %s. Run the first notebook to create it." % adapted_dir)
+    st.error(
+        "**No adapted data here yet.**\n\n"
+        "This page reads the adapted dataset (frames, calibration and ground truth in the "
+        "Virtual Truck Frame), which is not in the repository: nuScenes needs a free academic "
+        "registration and is never committed.\n\n"
+        "Point the sidebar at a folder that holds `manifest.json`, or build one with\n\n"
+        "```\npython scripts/adapt_nuscenes.py\n```\n\n"
+        "Everything else in the app reads `outputs/` and works without this.")
     st.stop()
 
 

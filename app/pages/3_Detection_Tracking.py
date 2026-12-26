@@ -14,7 +14,9 @@ import streamlit as st
 st.set_page_config(page_title="Detection and Tracking", layout="wide")
 st.title("Detection and Tracking")
 
-DEFAULT_OUT = os.environ.get("CV2_OUTPUTS", str(Path(__file__).resolve().parents[2] / "outputs"))
+DEFAULT_OUT = os.environ.get("CV2_OUTPUTS_DIR",
+                          os.environ.get("CV2_OUTPUTS",
+                                       str(Path(__file__).resolve().parents[2] / "outputs")))
 
 with st.sidebar:
     out_dir = Path(st.text_input("Results folder", DEFAULT_OUT))

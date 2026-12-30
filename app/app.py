@@ -77,13 +77,13 @@ def overview() -> None:
         st.dataframe(pd.DataFrame(
             [{"Page": name, "Owner": owner, "Module": role, "Content": what}
              for name, _file, owner, role, what in PAGES]),
-            hide_index=True, use_container_width=True)
+            hide_index=True, width="stretch")
     with right:
         st.subheader("Available runs")
         runs = load_index(selection.get("outputs_dir", "")).get("runs", [])
         if runs:
             st.dataframe(pd.DataFrame(runs)[["scene", "camera", "n_frames", "provenance"]],
-                         hide_index=True, use_container_width=True)
+                         hide_index=True, width="stretch")
         else:
             st.info("No runs yet. See README.md for how to produce the outputs.")
         st.caption("Listed in `outputs/index.json`, the index of the results in `outputs/`.")

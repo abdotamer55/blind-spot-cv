@@ -52,7 +52,7 @@ def main() -> None:
     ap.add_argument("--report", action="store_true", help="only rebuild RESULTS.md")
     args = ap.parse_args()
 
-    root = CODE_DIR.parent
+    root = CODE_DIR
     adapted = Path(args.adapted_dir) if args.adapted_dir else root / "data" / "adapted" / "nuscenes_mini"
     out = Path(args.out_dir) if args.out_dir else root / "outputs" / "member2"
     out.mkdir(parents=True, exist_ok=True)

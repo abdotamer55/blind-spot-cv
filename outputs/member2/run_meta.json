@@ -1,0 +1,8 @@
+{
+  "adapted_dir": "data/adapted/nuscenes_mini",
+  "splits": [
+    "dev"
+  ],
+  "max_objects": null,
+  "masks": "simulated from GT boxes"
+}

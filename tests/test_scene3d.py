@@ -113,3 +113,16 @@ def test_plotly_html_export_carries_the_animation(tmp_path):
     html = Path(path).read_text()
     assert "plotly" in html.lower()
     assert "sliders" in html
+
+
+def test_html_animation_updates_only_the_boxes_and_trails(tmp_path, monkeypatch):
+    """The frames must not overwrite the zones or the ground grid."""
+    import plotly.graph_objects as go
+    cfg = scene3d.load_scene_config()
+    scene = scene3d.build_scene({"time_s": 1.0, "warning_state": "CLEAR", "targets": []}, cfg)
+    seen = {}
+    monkeypatch.setattr(go.Figure, "write_html", lambda self, *a, **k: seen.setdefault("fig", self))
+    scene3d.export_plotly_html([scene], tmp_path / "x.html")
+    fig = seen["fig"]
+    names = [fig.data[i].name for i in fig.frames[0].traces]
+    assert names[0].startswith("targets") and names[1] == "trajectory trails"

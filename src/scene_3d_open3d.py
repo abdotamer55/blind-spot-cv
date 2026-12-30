@@ -46,10 +46,6 @@ STATE_COLORS: Dict[str, Tuple[float, float, float]] = {
 }
 STATE_LABELS = ("CLEAR", "MONITOR", "WARNING", "CRITICAL")
 
-# Trace order of plotly_figure(): truck, zone left, zone right, ground grid, target boxes, trails.
-_BOX_TRACE_INDEX = 4
-_TRAIL_TRACE_INDEX = 5
-
 TRUCK_COLOR = (0.33, 0.35, 0.40)
 TRUCK_CAB_COLOR = (0.46, 0.49, 0.55)
 ZONE_COLORS: Dict[str, Tuple[float, float, float]] = {
@@ -716,7 +712,7 @@ def plotly_figure(scene: SceneState, height: int = 620, show_grid: bool = True,
         fig.add_trace(go.Scatter3d(x=gx, y=gy, z=gz, mode="lines", name="ground grid (2 m)",
                                    line=dict(color="rgba(150,152,158,0.55)", width=2), hoverinfo="skip"))
 
-    boxes = _box_mesh_arrays(scene.targets)
+    boxes = _box_mesh_arrays(scene.targets, min_slots=1)  # an empty Mesh3d breaks the whole view
     fig.add_trace(go.Mesh3d(
         x=boxes["x"], y=boxes["y"], z=boxes["z"], i=boxes["i"], j=boxes["j"], k=boxes["k"],
         vertexcolor=boxes["vertexcolor"], text=boxes["hovertext"], hoverinfo="text",
@@ -756,7 +752,8 @@ def plotly_figure(scene: SceneState, height: int = 620, show_grid: bool = True,
     return fig
 
 
-def export_plotly_html(scenes: Sequence[SceneState], out_path: str | Path, height: int = 620) -> str:
+def export_plotly_html(scenes: Sequence[SceneState], out_path: str | Path, height: int = 620,
+                       include_plotlyjs: Any = "cdn") -> str:
     """Write the whole sequence as one interactive HTML with a frame slider and a play button."""
     import plotly.graph_objects as go
 
@@ -764,12 +761,13 @@ def export_plotly_html(scenes: Sequence[SceneState], out_path: str | Path, heigh
     out_path.parent.mkdir(parents=True, exist_ok=True)
     if not scenes:
         raise ValueError("export_plotly_html needs at least one frame")
-    slots = max(len(scene.targets) for scene in scenes)
+    slots = max(1, max(len(scene.targets) for scene in scenes))  # 0 slots breaks Plotly
     fig = plotly_figure(scenes[0], height=height)
     # Replace the target-box and trail traces of the first frame with the padded version so
     # every animation frame has exactly the same trace shape.
     boxes = _box_mesh_arrays(scenes[0].targets, min_slots=slots)
-    box_trace = _BOX_TRACE_INDEX   # truck, two zones and the grid come before the target boxes
+    # plotly_figure() adds the target boxes and the trails last; the number of truck parts varies.
+    box_trace, trail_trace = len(fig.data) - 2, len(fig.data) - 1
     fig.data[box_trace].x = boxes["x"]
     fig.data[box_trace].y = boxes["y"]
     fig.data[box_trace].z = boxes["z"]
@@ -778,6 +776,8 @@ def export_plotly_html(scenes: Sequence[SceneState], out_path: str | Path, heigh
     fig.data[box_trace].k = boxes["k"]
     fig.data[box_trace].vertexcolor = boxes["vertexcolor"]
     fig.data[box_trace].text = boxes["hovertext"]
+    fig.data[box_trace].name = "targets"   # the count changes from frame to frame
+    fig.update_layout(legend=dict(orientation="v", x=0, y=0.9))   # clear of the slider
 
     frames = []
     for index, scene in enumerate(scenes):
@@ -785,7 +785,8 @@ def export_plotly_html(scenes: Sequence[SceneState], out_path: str | Path, heigh
         frame_trails = _trail_arrays(scene.trails)
         frames.append(go.Frame(
             name=str(index),
-            traces=[_BOX_TRACE_INDEX, _TRAIL_TRACE_INDEX],
+            traces=[box_trace, trail_trace],
+            layout=go.Layout(title_text="t = %.1f s · state %s" % (scene.time_s, scene.warning_state)),
             data=[
                 go.Mesh3d(x=frame_boxes["x"], y=frame_boxes["y"], z=frame_boxes["z"],
                           i=frame_boxes["i"], j=frame_boxes["j"], k=frame_boxes["k"],
@@ -808,7 +809,7 @@ def export_plotly_html(scenes: Sequence[SceneState], out_path: str | Path, heigh
                                                          fromcurrent=True)])])],
         sliders=[dict(active=0, steps=steps, x=0.18, len=0.78, currentvalue=dict(prefix="frame "))],
     )
-    fig.write_html(str(out_path), include_plotlyjs="cdn", auto_play=False)
+    fig.write_html(str(out_path), include_plotlyjs=include_plotlyjs, auto_play=False)
     return str(out_path)
 
 

@@ -34,11 +34,12 @@ from src.zones import build_zones                          # noqa: E402
 
 st.set_page_config(page_title="Morphology and Geometry", layout="wide")
 st.title("Morphology and Geometry")
-st.caption("Masks are simulated from ground-truth boxes. Real detector masks arrive from Member 3.")
+st.caption("This page studies the geometry on masks simulated from ground-truth boxes. "
+           "The results in outputs/ use the real detector masks.")
 
 DEFAULT_ADAPTED = os.environ.get("CV2_ADAPTED_DIR", "data/adapted/nuscenes_mini")
 DEFAULT_DATAROOT = os.environ.get("NUSCENES_DATAROOT", "data/nuscenes_local")
-DEFAULT_OUT = os.environ.get("CV2_MEMBER2_OUT", str(CODE_DIR.parent / "outputs" / "member2"))
+DEFAULT_OUT = os.environ.get("CV2_MEMBER2_OUT", str(CODE_DIR / "outputs" / "member2"))
 
 with st.sidebar:
     st.header("Data location")
@@ -133,7 +134,7 @@ with tab_frame:
                                                    est.center_xy[1] - o["pos_xy"][1])), 2) if est else None,
                      "method": est.method if est else None})
     left, right = st.columns([3, 2])
-    left.image(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB), use_container_width=True,
+    left.image(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB), width="stretch",
                caption="Yellow = cleaned mask, red dot = contact point used for the road ray.")
 
     fig, ax = plt.subplots(figsize=(5, 6))
@@ -156,7 +157,7 @@ with tab_frame:
     right.pyplot(fig)
     plt.close(fig)
     st.dataframe(pd.DataFrame(rows) if rows else pd.DataFrame({"info": ["no visible vehicles"]}),
-                 use_container_width=True)
+                 width="stretch")
 
 with tab_tables:
     results = out_dir / "RESULTS.md"
@@ -165,4 +166,4 @@ with tab_tables:
     else:
         for csv in sorted(out_dir.glob("*_compare*.csv")) + sorted(out_dir.glob("clipped_shift_*.csv")):
             st.subheader(csv.stem)
-            st.dataframe(pd.read_csv(csv).round(3), use_container_width=True)
+            st.dataframe(pd.read_csv(csv).round(3), width="stretch")

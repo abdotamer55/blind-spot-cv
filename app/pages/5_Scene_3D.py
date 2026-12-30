@@ -9,6 +9,7 @@ Run on its own with:  streamlit run app/pages/5_Scene_3D.py
 or as a page of the full application (app/app.py).
 """
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,7 +21,8 @@ import streamlit as st                   # noqa: E402
 
 from src.app_io import (frame_states, load_tracks, load_warnings, provenance_note,  # noqa: E402
                      require_outputs, scene_state, sidebar_controls)
-from src.scene_3d_open3d import STATE_COLORS, STATE_LABELS, plotly_figure  # noqa: E402
+from src.scene_3d_open3d import (STATE_COLORS, STATE_LABELS, export_plotly_html,  # noqa: E402
+                                 plotly_figure, render_video, scenes_from_frames)
 
 st.set_page_config(page_title="Scene 3D", page_icon="🧊", layout="wide")
 st.title("5 · Scene 3D")
@@ -51,7 +53,7 @@ state = scene_state(outputs_dir, scene, camera, frame_index)
 # ---------------------------------------------------------------------------------------
 left, right = st.columns([2.3, 1.0], gap="large")
 with left:
-    st.plotly_chart(plotly_figure(state, height=640), use_container_width=True,
+    st.plotly_chart(plotly_figure(state, height=640), width="stretch",
                     config={"displaylogo": False, "scrollZoom": True})
     st.caption("Drag to orbit, scroll to zoom. One box per tracked vehicle, coloured by its "
                "warning state; the thin line on the ground is the trail of each track up to "
@@ -90,7 +92,7 @@ with right:
              "motion": t.motion_state, "truncated": t.truncated}
             for t in sorted(state.targets, key=lambda t: (t.zone == "none", t.track_id))]
     if rows:
-        st.dataframe(pd.DataFrame(rows), hide_index=True, height=260, use_container_width=True)
+        st.dataframe(pd.DataFrame(rows), hide_index=True, height=260, width="stretch")
     else:
         st.info("No tracked vehicle in this frame.")
 
@@ -111,48 +113,56 @@ st.caption("Current frame: %d (t = %.2f s). States on this run: %s"
               ", ".join(sorted({f["warning_state"] for f in frames}))))
 
 # ---------------------------------------------------------------------------------------
-# Rendered output for the same scene and camera
+# Downloads: the whole sequence as an interactive HTML page or as an MP4 video
 # ---------------------------------------------------------------------------------------
 st.markdown("---")
-st.subheader("Rendered Open3D output")
-video_col, data_col = st.columns([1.4, 1.0], gap="large")
+st.subheader("Download this run")
 run_dir = Path(outputs_dir) / scene / camera
+name = "%s_%s_scene3d" % (scene, camera)
+# The key changes when the results change, so an old file is never offered for new data.
+run_key = (str(run_dir), (run_dir / "tracks.json").stat().st_mtime,
+           (run_dir / "warnings.json").stat().st_mtime)
+
+
+@st.cache_data(show_spinner="Building the HTML page...")
+def build_html(key, _frames) -> bytes:
+    with tempfile.TemporaryDirectory() as tmp:
+        path = export_plotly_html(scenes_from_frames(_frames), Path(tmp) / "scene.html",
+                                  include_plotlyjs=True)   # works without internet
+        return Path(path).read_bytes()
+
+
+@st.cache_data(show_spinner="Rendering the video, this can take a minute...")
+def build_video(key, _frames) -> bytes:
+    with tempfile.TemporaryDirectory() as tmp:
+        # matplotlib renders on every machine; the Open3D window renderer can crash here.
+        path = render_video(scenes_from_frames(_frames), Path(tmp) / "scene.mp4", fps=2,
+                            backend="matplotlib")
+        return Path(path).read_bytes()
+
+
+html_col, video_col = st.columns(2, gap="large")
+with html_col:
+    st.markdown("##### Interactive HTML page")
+    st.caption("All %d frames with a slider and a play button. Open it in any browser." % len(frames))
+    st.download_button("⬇️ Download HTML page", data=build_html(run_key, frames),
+                       file_name=name + ".html", mime="text/html")
 with video_col:
-    video = run_dir / "scene3d.mp4"
-    if video.exists():
-        st.video(str(video))
-        st.caption("`scene3d.mp4` — offscreen Open3D render of every frame of this run, "
-                   "the same geometry the interactive view above draws.")
-    else:
-        st.info("No `scene3d.mp4` video for this run (the real results do not include one). "
-                "The interactive 3D view above shows the same frames.")
+    st.markdown("##### MP4 video")
+    st.caption("All %d frames of the 3D view. Create it first, then download." % len(frames))
+    if st.button("🎬 Create video"):
+        st.session_state["video_run"] = run_key
+    if st.session_state.get("video_run") == run_key:
+        video_bytes = build_video(run_key, frames)
+        st.video(video_bytes)
+        st.download_button("⬇️ Download video", data=video_bytes,
+                           file_name=name + ".mp4", mime="video/mp4")
 
-with data_col:
-    st.markdown("##### Files this page reads")
-    for name in ("tracks.json", "warnings.json", "scene3d.mp4", "scene3d.html",
-                 "scene3d_last_frame.ply"):
-        path = run_dir / name
-        st.markdown("%s `%s`" % ("✅" if path.exists() else "—", name))
-    html = run_dir / "scene3d.html"
-    if html.exists():
-        st.download_button("Download the interactive HTML", data=html.read_bytes(),
-                           file_name="%s_%s_scene3d.html" % (scene, camera), mime="text/html")
-    ply = run_dir / "scene3d_last_frame.ply"
-    if ply.exists():
-        st.download_button("Download the last frame as PLY", data=ply.read_bytes(),
-                           file_name="%s_%s_last_frame.ply" % (scene, camera),
-                           mime="application/octet-stream")
-    st.caption("`scene3d.html` is the whole sequence with its own slider and play button; "
-               "the PLY opens in MeshLab or Blender without a display.")
-
-with st.expander("What is real on this page and what is still a stub"):
+with st.expander("Where the data on this page comes from"):
     st.markdown(
-        "* **Real:** the scene builder, the Open3D offscreen render, the Plotly export and the "
-        "MP4 stitching (`src/scene_3d_open3d.py`).\n"
-        "* **Real:** the truck geometry and the blind-spot polygons, read from "
-        "`configs/system_config.yaml` (the team's frozen config).\n"
-        "* **Stub:** the vehicles. Detection, geometry, tracking and the warning states are the "
-        "stub stages in `scripts/run_pipeline.py`, so the boxes come from the fixture's "
-        "annotations and the demo sequence is rolled forward from one real keyframe.\n"
-        "* Once Member 3's `detector_tracker.py` and Member 4's `warning_model.py` land, this "
-        "page reads their `tracks.json` and `warnings.json` unchanged.")
+        "* **Vehicles:** YOLOv8n-seg detections, placed on the road by the Task 2 geometry and "
+        "tracked over time (`tracks.json`).\n"
+        "* **Warning states:** the Task 4 warning model (`warnings.json`).\n"
+        "* **Truck and blind-spot zones:** `configs/system_config.yaml`.\n"
+        "* **Limit:** distances are estimates from one camera and a flat-road assumption, "
+        "so they are less accurate far from the truck.")

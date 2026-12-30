@@ -110,7 +110,7 @@ with tab_frame:
         img = np.zeros((H, W, 3), np.uint8)
         left.warning("Image file not found at %s. Showing an empty canvas." % img_path)
     overlay = draw_frame_overlay(img, frame, cfg)
-    left.image(cv2.cvtColor(overlay, cv2.COLOR_BGR2RGB), use_container_width=True)
+    left.image(cv2.cvtColor(overlay, cv2.COLOR_BGR2RGB), width="stretch")
     vis = _visibility(str(adapted_dir / "flipped" if frame["is_flipped"] else adapted_dir)).get(scene, {}).get(camera)
     fig, ax = plt.subplots(figsize=(5, 6))
     plot_bev(frame, cfg, vis, ax=ax)
@@ -128,11 +128,11 @@ with tab_frame:
             for o in frame["gt_objects"]]
     st.subheader("Ground-truth objects in this frame")
     st.dataframe(pd.DataFrame(rows).round(2) if rows else pd.DataFrame({"info": ["no objects in range"]}),
-                 use_container_width=True)
+                 width="stretch")
 
 with tab_summary:
     summary = pd.read_csv(adapted_dir / "scene_summary.csv")
-    st.dataframe(summary, use_container_width=True)
+    st.dataframe(summary, width="stretch")
     st.subheader("Blind-spot event vehicles per scene (primary cameras), by motion state")
     cols = [c for c in ("n_event_instances_moving", "n_event_instances_stopped", "n_event_instances_parked",
                         "n_event_instances_unknown") if c in summary.columns]
@@ -142,11 +142,11 @@ with tab_scen:
     tdir = adapted_dir / "tables"
     if (tdir / "scenario_table.csv").exists():
         table = pd.read_csv(tdir / "scenario_table.csv")
-        st.dataframe(table, use_container_width=True)
+        st.dataframe(table, width="stretch")
         st.caption("Counts are vehicle instances (track events), not records. Rows flagged gap=True have fewer "
                    "events than scenarios.min_events and cannot support a statistical statement.")
-        st.dataframe(pd.read_csv(tdir / "scenario_matrix.csv"), use_container_width=True)
-        st.dataframe(pd.read_csv(tdir / "moving_vehicles_per_scene.csv"), use_container_width=True)
+        st.dataframe(pd.read_csv(tdir / "scenario_matrix.csv"), width="stretch")
+        st.dataframe(pd.read_csv(tdir / "moving_vehicles_per_scene.csv"), width="stretch")
         heat = adapted_dir / "figures" / "scenario_heatmap.png"
         if heat.exists():
             st.image(str(heat))
@@ -163,6 +163,6 @@ with tab_split:
         st.write("Test scenes: %s" % ", ".join(sp["test"]))
         st.write("False-alarm subset (fa_subset, reported separately): %s" % (", ".join(sp["fa_subset"]) or "none"))
         st.json(sp["constraints"])
-        st.dataframe(pd.DataFrame(sp["coverage"]), use_container_width=True)
+        st.dataframe(pd.DataFrame(sp["coverage"]), width="stretch")
     else:
         st.info("The split has not been frozen yet.")
